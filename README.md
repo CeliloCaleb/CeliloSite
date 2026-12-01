@@ -41,3 +41,6 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 ## Hosting
 
 Settings > Pages > deploy from the `main` branch. To use celilocycles.com later, add a `CNAME` file containing `celilocycles.com` and point the domain's DNS at GitHub Pages. Do that only when ready to switch from Carrd.
+
+## Cloudflare Workers (optional)
+`wrangler.jsonc` and `.assetsignore` are already set up, so the site deploys as-is with `npx wrangler deploy`, or by connecting the repo in the Cloudflare dashboard. Folder URLs like `/bikes/redd/` and the 404 page work unchanged. Pointing celilocycles.com there means moving its DNS to Cloudflare, so do that only when you're ready to leave Carrd.
