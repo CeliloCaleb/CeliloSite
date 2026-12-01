@@ -16,7 +16,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Photos, charts and the logo live in `assets/`.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=2`. After you change `styles.css` or `site.js`, change the `2` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts and the logo live in `assets/`.
 
 ## Settings you must fill in (`site.js`)
 
