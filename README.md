@@ -2,25 +2,42 @@
 
 Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTML files and push.
 
-## Files
+## Pages
 
-- `index.html`: home page (hero, bikes, why wood, workshop, ordering and guarantee, contact)
-- `hookset.html`, `redd.html`, `anadromous.html`: one page per model
-- `styles.css`: all styling, light and dark
-- `site.js`: **the three settings you must fill in** (Stripe deposit link, form endpoint, contact email), plus tiny helper code
-- `assets/`: photos, geometry charts, video
+| Page | File |
+| --- | --- |
+| Home | `index.html` |
+| Bikes (chooser and comparison) | `bikes/index.html` |
+| Hookset, Redd, Anadromous | `bikes/hookset/`, `bikes/redd/`, `bikes/anadromous/` |
+| Why Wood | `why-wood/index.html` |
+| Workshop | `workshop/index.html` |
+| Design Notes and each note | `notes/index.html`, `notes/rocker-dropout/index.html` |
+| Ordering and guarantee | `ordering/index.html` |
+| Contact | `contact/index.html` |
+| Not found | `404.html` |
 
-## Before it goes live
+Styling is all in `styles.css` (light and dark). Photos, charts and the logo live in `assets/`.
 
-1. **Deposits.** Create a Stripe Payment Link (or Checkout link) and paste it into `depositUrl` in `site.js`. Every "Place a deposit" button uses it. Until it is set, those buttons jump to the contact form.
-2. **Contact form.** Make a free form endpoint with Formspree or Web3Forms (it emails each submission to you) and paste its URL into `formEndpoint` in `site.js`. Until it is set, the form shows a message asking people to email instead.
-3. **Email.** Put the public address in `email` in `site.js`. It shows under the form as a fallback and stays hidden while empty.
-4. **Photos and captions.** Dashed boxes mark every photo slot. Put image files in `assets/`, replace each `<div class="ph">` with an `<img src="assets/name.jpg" alt="...">`, and keep the one-line factual caption under it.
-5. **Lumber-rack video.** Add the clip as `assets/lumber-rack.mp4` and replace the placeholder in the Why Wood section with a `<video controls src="assets/lumber-rack.mp4">`.
-6. **Geometry charts.** Add the Small, Medium and Large images for the Hookset and Redd. Check that the Redd charts are labeled Gravel, not Hardtail. The Anadromous has none yet.
-7. **Design notes.** Link the rocker dropout write-up in the Workshop section.
-8. **Prices.** The home page says frames start at $4,000 and complete bikes at $7,000. Update it there when prices change.
+## Settings you must fill in (`site.js`)
+
+1. `depositUrl`: a Stripe Payment Link or Checkout link. Every "Place a deposit" button uses it. While empty, those buttons go to the contact page.
+2. `formEndpoint`: a form service URL (Formspree, Web3Forms) that emails each submission to you. While empty, the form asks visitors to email instead.
+3. `email`: the public address shown under the form. Hidden while empty.
+
+## Where facts live
+
+- **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
+- **Build time (4 to 8 weeks) and deposit (about 50%):** Ordering page only.
+- **Guarantee:** Ordering page only.
+- **Wood and damping explanation:** Why Wood only. **Process:** Workshop only.
+
+## Still to add
+
+- **Photos.** Striped boxes mark every photo slot. Put files in `assets/`, replace each `<div class="photo">` with `<img src="../../assets/name.jpg" alt="...">` (adjust the `../` depth to the page), and keep the one-line factual caption.
+- **Lumber-rack clip.** Add it as `assets/lumber-rack.mp4` and replace the placeholder figure on the Why Wood page with a `<video controls>`.
+- **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
+- **Rocker dropout write-up** in `notes/rocker-dropout/index.html`.
 
 ## Hosting
 
-Settings > Pages > deploy from the branch you choose. To use celilocycles.com, add a `CNAME` file containing `celilocycles.com` and point the domain's DNS at GitHub Pages. Do that only when you are ready to switch from Carrd.
+Settings > Pages > deploy from the `main` branch. To use celilocycles.com later, add a `CNAME` file containing `celilocycles.com` and point the domain's DNS at GitHub Pages. Do that only when ready to switch from Carrd.

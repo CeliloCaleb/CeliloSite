@@ -12,7 +12,6 @@ window.CELILO = {
   var c = window.CELILO;
   document.querySelectorAll("[data-deposit]").forEach(function (a) {
     if (c.depositUrl) { a.href = c.depositUrl; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.href = "index.html#contact"; }
   });
   document.querySelectorAll("form[data-contact]").forEach(function (f) {
     if (c.formEndpoint) { f.action = c.formEndpoint; f.method = "post"; }
