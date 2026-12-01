@@ -5,17 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Celilo Cycles</title>
 <meta name="description" content="Page not found.">
+<meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
-<header class="bar"><a class="brand" href="./"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><span class="label hide-s">404</span><nav><a href="bikes/">Bikes</a><a href="why-wood/">Why Wood</a><a href="workshop/">Workshop</a><a href="ordering/">Ordering</a><a href="contact/">Contact</a></nav></header>
-<main class="">
-<section class="head1"><div class="cell"><span class="label">404</span><h1>Page not found</h1><p>Try the <a href="/">home page</a> or the <a href="/bikes/">bikes</a>.</p></div></section>
+<header class="bar"><a class="brand" href="./"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><nav aria-label="Main"><a href="bikes/">Bikes</a><a href="why-wood/">Why Wood</a><a href="workshop/">Workshop</a><a href="ordering/">Ordering</a><a href="contact/">Contact</a></nav></header>
+<main id="main">
+<section class="head1"><span class="eyebrow">404</span><h1>Page not found</h1><p>Try the <a href="/">home page</a> or the <a href="/bikes/">bikes</a>.</p></section>
 </main>
-<footer class="bar foot"><span class="label">&copy; Celilo Cycles &middot; Philomath, Oregon</span><a class="label" href="https://instagram.com/celilocycles">Instagram</a></footer>
+<footer class="foot">
+  <div class="about"><a class="brand" href="./"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><p>Wood composite bicycles, machined, laid up and finished in Philomath, Oregon.</p></div>
+  <div class="col"><span class="label">Site</span><a href="bikes/">Bikes</a><a href="why-wood/">Why Wood</a><a href="workshop/">Workshop</a><a href="ordering/">Ordering</a><a href="contact/">Contact</a></div>
+  <div class="col"><span class="label">Visit</span><span>Philomath, Oregon</span><a href="contact/">Arrange a demo ride</a><a href="https://instagram.com/celilocycles">Instagram</a></div>
+  <div class="fine label"><span>&copy; Celilo Cycles</span><a class="label" href="notes/">Design notes</a></div>
+</footer>
 </div>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

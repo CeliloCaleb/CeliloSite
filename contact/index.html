@@ -5,27 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Celilo Cycles</title>
 <meta name="description" content="Contact Celilo Cycles in Philomath, Oregon about a build, or arrange a demo ride.">
+<meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="preload" href="../assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
-<header class="bar"><a class="brand" href=".././"><picture><source srcset="../assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><span class="label hide-s">Contact</span><nav><a href="../bikes/">Bikes</a><a href="../why-wood/">Why Wood</a><a href="../workshop/">Workshop</a><a href="../ordering/">Ordering</a><a href="../contact/">Contact</a></nav></header>
-<main class="">
+<header class="bar"><a class="brand" href=".././"><picture><source srcset="../assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><nav aria-label="Main"><a href="../bikes/">Bikes</a><a href="../why-wood/">Why Wood</a><a href="../workshop/">Workshop</a><a href="../ordering/">Ordering</a><a href="../contact/" aria-current="page">Contact</a></nav></header>
+<main id="main">
 
-<section class="row2">
-<div class="cell"><span class="label">Contact</span><h1>Contact</h1>
-<p>Questions about a build, or want to demo a bike in Philomath, Oregon? Send a note and we'll get back to you. Frames are designed and built by Scott Campbell, who handles build quotes and warranty questions.</p>
+<section class="row2 head1">
+<div class="cell"><span class="eyebrow">Contact</span><h1>Contact</h1>
+<p class="lead">Questions about a build, or want to demo a bike? Send a note and we'll get back to you.</p>
+<p>Frames are designed and built by Scott Campbell, who handles build quotes and warranty questions.</p>
 <p><a data-email href="#"></a></p>
-<h3 style="margin-top:24px">Place a deposit</h3>
-<p>Once you have an estimate, the deposit reserves your build slot. We send an invoice for the final balance at the end of the build.</p>
-<div class="btns"><a class="btn hot" data-deposit href="../contact/">Place a deposit</a></div></div>
-<div class="cell">
+<div class="sidecards">
+<div class="panel"><h3>Demo rides</h3><p>Demo bikes are available in Philomath, Oregon. Mention it in your note and we'll find a time.</p></div>
+<div class="panel"><h3>Place a deposit</h3><p>Once you have an estimate, the deposit reserves your build slot. We send an invoice for the final balance at the end of the build.</p><div class="btns"><a class="btn hot" data-deposit href="../contact/">Place a deposit</a></div></div>
+</div></div>
+<div class="panel">
+<h3>Send a note</h3>
 <form data-contact>
   <label><span class="label">Name</span><input name="name" autocomplete="name" required></label>
   <label><span class="label">Email</span><input name="email" type="email" autocomplete="email" required></label>
-  <label><span class="label">Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
-  <label><span class="label">Message</span><textarea name="message" required></textarea></label>
+  <label><span class="label">Phone <span class="muted">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
+  <label><span class="label">Which bike? <span class="muted">(optional)</span></span><input name="model" list="models" placeholder="Hookset, Redd, Anadromous, custom..."></label>
+  <datalist id="models"><option value="Hookset"><option value="Redd"><option value="Anadromous"><option value="Custom frame"><option value="Not sure yet"></datalist>
+  <label><span class="label">Message</span><textarea name="message" required placeholder="What you ride now, what you want to ride, and your height if you know your size."></textarea></label>
   <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div><button class="btn dark" type="submit">Send</button></div>
   <p class="muted" data-note role="status"></p>
@@ -33,8 +43,13 @@
 </section>
 
 </main>
-<footer class="bar foot"><span class="label">&copy; Celilo Cycles &middot; Philomath, Oregon</span><a class="label" href="https://instagram.com/celilocycles">Instagram</a></footer>
+<footer class="foot">
+  <div class="about"><a class="brand" href=".././"><picture><source srcset="../assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><p>Wood composite bicycles, machined, laid up and finished in Philomath, Oregon.</p></div>
+  <div class="col"><span class="label">Site</span><a href="../bikes/">Bikes</a><a href="../why-wood/">Why Wood</a><a href="../workshop/">Workshop</a><a href="../ordering/">Ordering</a><a href="../contact/">Contact</a></div>
+  <div class="col"><span class="label">Visit</span><span>Philomath, Oregon</span><a href="../contact/">Arrange a demo ride</a><a href="https://instagram.com/celilocycles">Instagram</a></div>
+  <div class="fine label"><span>&copy; Celilo Cycles</span><a class="label" href="../notes/">Design notes</a></div>
+</footer>
 </div>
-<script src="../site.js?v=3"></script>
+<script src="../site.js?v=4"></script>
 </body>
 </html>
