@@ -16,7 +16,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=3`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=4`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
 
 ## Settings you must fill in (`site.js`)
 
@@ -41,3 +41,6 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 ## Hosting
 
 Settings > Pages > deploy from the `main` branch. To use celilocycles.com later, add a `CNAME` file containing `celilocycles.com` and point the domain's DNS at GitHub Pages. Do that only when ready to switch from Carrd.
+
+## Cloudflare Workers (optional)
+`wrangler.jsonc` and `.assetsignore` are already set up, so the site deploys as-is with `npx wrangler deploy`, or by connecting the repo in the Cloudflare dashboard. Folder URLs like `/bikes/redd/` and the 404 page work unchanged. Pointing celilocycles.com there means moving its DNS to Cloudflare, so do that only when you're ready to leave Carrd.

@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Celilo Cycles</title>
 <meta name="description" content="Wood composite bicycles built in Philomath, Oregon: the Hookset trail hardtail, the Redd gravel bike and the Anadromous drop-bar singletrack bike.">
+<meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="preload" href="assets/fonts/archivo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
-<header class="bar"><a class="brand" href="./"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><span class="label hide-s">Home</span><nav><a href="bikes/">Bikes</a><a href="why-wood/">Why Wood</a><a href="workshop/">Workshop</a><a href="ordering/">Ordering</a><a href="contact/">Contact</a></nav></header>
-<main class="">
+<header class="bar"><a class="brand" href="./"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><nav aria-label="Main"><a href="bikes/">Bikes</a><a href="why-wood/">Why Wood</a><a href="workshop/">Workshop</a><a href="ordering/">Ordering</a><a href="contact/">Contact</a></nav></header>
+<main id="main">
 
 <section class="hero">
   <div class="cell">
-    <span class="label">Wood composite bicycles</span>
+    <span class="eyebrow">Philomath, Oregon</span>
     <h1>Wood composite bicycles, built in Oregon</h1>
     <p class="lead">Celilo frames are CNC-machined wood shells bonded over a carbon fiber and Kevlar composite core. Every frame is machined, laid up and finished in our shop in Philomath, Oregon.</p>
     <p>Yes, the outside is real wood. It handles trail impacts well, and when a frame does get damaged it can usually be repaired here in the shop.</p>
@@ -25,23 +30,35 @@
   <div class="cell flush"><div class="photo tall" role="img" aria-label="Photo placeholder"><span class="label">Fig. 1 &nbsp; Frame in the shop or on the trail</span></div></div>
 </section>
 <section>
-  <div class="cell head"><span class="label">Models</span><h2>Three models</h2>
+  <div class="sec-head fish"><div><span class="eyebrow">Models</span><h2>Three models</h2>
   <p>The Hookset is a trail hardtail, the Redd is a gravel bike, and the Anadromous is a drop-bar bike for singletrack. All three use the same construction, and each is built around a different kind of riding. We also make custom frames and custom geometry, which we quote individually.</p></div>
-  <div class="row3">
-    <a class="card" href="bikes/hookset/"><div class="photo " role="img" aria-label="Photo placeholder"><span class="label">Photo</span></div><span class="label">01</span><b>Hookset</b><span>Trail hardtail</span></a>
-    <a class="card" href="bikes/redd/"><div class="photo " role="img" aria-label="Photo placeholder"><span class="label">Photo</span></div><span class="label">02</span><b>Redd</b><span>Gravel</span></a>
-    <a class="card" href="bikes/anadromous/"><div class="photo " role="img" aria-label="Photo placeholder"><span class="label">Photo</span></div><span class="label">03</span><b>Anadromous</b><span>Drop-bar singletrack</span></a>
-  </div>
+  <a class="textlink" href="bikes/">Compare all three</a></div>
+  <div class="row3"><a class="card" href="bikes/hookset/"><div class="photo " role="img" aria-label="Photo placeholder"><span class="label">Photo</span></div><div><span class="num">01</span><b>Hookset</b><span class="kind">Trail hardtail</span><div class="specs"><span>120mm fork</span><span>2.6&quot; tires</span><span>Boost</span></div></div><span class="go">View the Hookset</span></a><a class="card" href="bikes/redd/"><div class="photo " role="img" aria-label="Photo placeholder"><span class="label">Photo</span></div><div><span class="num">02</span><b>Redd</b><span class="kind">Gravel</span><div class="specs"><span>Rigid fork</span><span>50c tires</span><span>Dropper compatible</span></div></div><span class="go">View the Redd</span></a><a class="card" href="bikes/anadromous/"><div class="photo " role="img" aria-label="Photo placeholder"><span class="label">Photo</span></div><div><span class="num">03</span><b>Anadromous</b><span class="kind">Drop-bar singletrack</span><div class="specs"><span>In-house fork</span><span>2.35&quot; on 29&quot;</span><span>Up to 300mm dropper</span></div></div><span class="go">View the Anadromous</span></a></div>
 </section>
-<section class="row3 tight">
-  <div class="cell"><span class="label">Material</span><h3>Is it really wood?</h3><p>The wood is the outer wall of the frame, over a carbon and Kevlar core. <a href="why-wood/">Why wood</a> explains what it does and what it costs you.</p></div>
-  <div class="cell"><span class="label">Shop</span><h3>Where is it made?</h3><p>In Philomath, Oregon, start to finish. <a href="workshop/">The workshop</a> shows the process.</p></div>
-  <div class="cell"><span class="label">Ordering</span><h3>How do I get one?</h3><p>Send a note, get an estimate, put down a deposit. <a href="ordering/">Ordering</a> has the steps and the guarantee.</p></div>
+<section class="row3">
+  <div class="tag"><h3>Is it really wood?</h3><p>The wood is the outer wall of the frame, over a carbon and Kevlar core. <a href="why-wood/">Why wood</a> explains what it does and what it costs you.</p></div>
+  <div class="tag"><h3>Where is it made?</h3><p>In Philomath, Oregon, start to finish. <a href="workshop/">The workshop</a> shows the process.</p></div>
+  <div class="tag"><h3>Can it be repaired?</h3><p>Usually, yes. Most crash damage can be fixed in the shop. <a href="ordering/#guarantee">The guarantee</a> says what's covered.</p></div>
+</section>
+<section class="band">
+  <div class="sec-head"><div><span class="eyebrow">Ordering</span><h2>How to get one</h2></div><a class="textlink" href="ordering/">Details, timing and the guarantee</a></div>
+  <ol class="steps line row4">
+    <li><h3>Get in touch</h3><p>Send a note, or arrange a demo ride in Philomath.</p></li>
+    <li><h3>Estimate and deposit</h3><p>A rough estimate, then a deposit reserves your build slot.</p></li>
+    <li><h3>Build</h3><p>Components and any custom geometry are worked out together, then the frame is built here.</p></li>
+    <li><h3>Final balance</h3><p>Due when the bike is finished.</p></li>
+  </ol>
+  <div class="btns" style="margin-top:22px"><a class="btn dark" href="contact/">Contact</a><a class="btn hot" data-deposit href="contact/">Place a deposit</a></div>
 </section>
 
 </main>
-<footer class="bar foot"><span class="label">&copy; Celilo Cycles &middot; Philomath, Oregon</span><a class="label" href="https://instagram.com/celilocycles">Instagram</a></footer>
+<footer class="foot">
+  <div class="about"><a class="brand" href="./"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Celilo Cycles" width="140" height="38"></picture></a><p>Wood composite bicycles, machined, laid up and finished in Philomath, Oregon.</p></div>
+  <div class="col"><span class="label">Site</span><a href="bikes/">Bikes</a><a href="why-wood/">Why Wood</a><a href="workshop/">Workshop</a><a href="ordering/">Ordering</a><a href="contact/">Contact</a></div>
+  <div class="col"><span class="label">Visit</span><span>Philomath, Oregon</span><a href="contact/">Arrange a demo ride</a><a href="https://instagram.com/celilocycles">Instagram</a></div>
+  <div class="fine label"><span>&copy; Celilo Cycles</span><a class="label" href="notes/">Design notes</a></div>
+</footer>
 </div>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
