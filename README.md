@@ -16,7 +16,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=9`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=10`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
 
 ## Settings you must fill in (`site.js`)
 
@@ -33,9 +33,22 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 
 ## Still to add
 
-- **Photos.** Striped boxes mark every photo slot. Put files in `assets/`, replace each `<div class="photo">` with `<img src="../../assets/name.jpg" alt="...">` (adjust the `../` depth to the page), and keep the one-line factual caption.
+- **Photos.** Striped boxes marked "Photo to come" are open slots: the router running (Workshop, Machining), the custom latex bladder (Workshop, Tooling) and the pivoting dropout (Workshop, Dropouts). Put files in `assets/photos/`, replace the `<div class="photo">` with an `<img>` (adjust the `../` depth), and keep the one-line factual caption. Old Machining and Tooling photos are still in `assets/photos/` (`shop-cnc-bed-*`, `shop-name-cut-*`) if you want them elsewhere.
+- **Cross-section photo** for Why Wood, "The wall". It currently shows a machined shell half; a cut tube would show the wood, carbon/Kevlar and hollow layers directly.
 - **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
-- **Rocker dropout write-up** in `notes/rocker-dropout/index.html`.
+- **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
+- **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
+- **Workshop stats.** The four numbers at the top of Workshop are placeholders until better ones are chosen. The older celilocycles.com says "at least 26 machining operations" and "over 14 hours of machine time"; this site says 24+ and 10+. Pick one.
+
+## Design notes and where to link them
+
+Each note lives at `notes/<name>/index.html` and is listed on `notes/index.html`. To surface a note where it matters, add this block next to the relevant text, using the same markup on every page:
+
+```html
+<aside class="related"><span class="label">Design note</span><a href="../notes/rocker-dropout/">Spherically indexed rocker dropout</a><span>How the pivoting dropout locates and aligns the rear wheel.</span></aside>
+```
+
+Suggested placements for the rocker dropout note: Workshop > Dropouts and alignment, the Dropouts row on each bike page, and the Why Wood page if the note discusses materials. Don't link a note until its page has real content.
 
 ## Hosting
 

@@ -280,6 +280,7 @@ textarea{min-height:150px;resize:vertical}
 .hp{position:absolute;left:-9999px}
 .sidecards{display:grid;gap:14px;margin-top:24px}
 
+@media (prefers-color-scheme:dark){.sec-head.fish::after{opacity:.3;filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* ---------- Big photos ---------- */
@@ -336,8 +337,7 @@ textarea{min-height:150px;resize:vertical}
 .card.wide .num{padding:0}
 .card.wide b{padding:0;font-size:clamp(28px,3.4vw,38px)}
 .card.wide .kind{padding:0;font-size:var(--t-lead)}
-.card.wide .best{margin:var(--s2) 0 0;font-size:16px}
-.card.wide .best span{display:block;font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card.wide .best{margin:var(--s2) 0 0;font-size:17px;line-height:1.5}
 .card.wide .specs{margin:var(--s2) 0 0}
 .card.wide .go{margin:var(--s2) 0 0;padding:0}
 @media(max-width:820px){
@@ -366,3 +366,8 @@ textarea{min-height:150px;resize:vertical}
 .clip figure{margin:0}
 .clip>p{margin-top:var(--s2)}
 @media(max-width:700px){.clip{grid-template-columns:minmax(0,1fr)}.clip video{max-width:320px}}
+
+/* Link from any page to a design note: <aside class="related"><span class="label">Design note</span><a href="/notes/NAME/">Title</a><span>One-line reason to read it</span></aside> */
+.related{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--cu);border-radius:var(--r);padding:var(--s3) var(--s4);background:var(--card);margin:var(--s4) 0}
+.related a{font-weight:600}
+.related span:last-child{color:var(--muted);font-size:15px;flex-basis:100%}
