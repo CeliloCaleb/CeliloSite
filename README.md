@@ -13,21 +13,31 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Workshop | `workshop/index.html` |
 | Design Notes and each note | `notes/index.html`, `notes/rocker-dropout/index.html` |
 | Ordering and guarantee | `ordering/index.html` |
+| Start a build (deposit request form) | `deposit/index.html` |
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=14`. After you change `styles.css` or `site.js`, change the `14` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=15`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
 
-## Settings you must fill in (`site.js`)
+## Forms
 
-1. `depositUrl`: a Stripe Payment Link or Checkout link. Every "Place a deposit" button uses it. While empty, those buttons go to the contact page.
-2. `formEndpoint`: a form service URL (Formspree, Web3Forms) that emails each submission to you. While empty, the form asks visitors to email instead.
-3. `email`: the public address shown under the form. Hidden while empty.
+Both forms send through [Web3Forms](https://web3forms.com) and are emailed to scott@celilocycles.com. Each form's access key is a hidden field in its HTML (Web3Forms keys are meant to be public).
+
+- **Contact** (`contact/index.html`): general questions and demo rides. Email subject: "Website message: <bike> (<name>)".
+- **Start a build** (`deposit/index.html`): every "Place a deposit" button goes here. It tells Scott the customer is ready, and he replies with a Stripe invoice for the deposit (amounts vary, so there's no fixed payment link). Email subject: "Ready to start a build: <bike> (<name>)".
+
+`site.js` sends the forms in the background and shows a thank-you line on the page. Without JavaScript they still post to Web3Forms and show its confirmation page. `?model=Hookset` on either URL fills in the "Which bike?" field.
+
+## Before switching celilocycles.com to this site
+
+- Remove `<meta name="robots" content="noindex, nofollow">` from every page. It keeps this draft out of search results while the Carrd site is live.
+- Link previews (`og:image`, `og:url`), `sitemap.xml`, `robots.txt` and the business details at the bottom of the Home page `<head>` already use https://celilocycles.com. Previews won't show a photo until the domain points here.
+- Add a `<link rel="canonical" href="https://celilocycles.com/...">` to each page.
 
 ## Where facts live
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
-- **Build time (estimated 8 weeks) and deposit (about 50%):** Ordering page only.
+- **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
 - **Wood and damping explanation:** Why Wood only. **Process:** Workshop only.
 

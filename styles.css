@@ -12,7 +12,7 @@
   --band:#efede8;    /* tinted full-width bands */
   --ink:#24221f; --muted:#67625a; --line:#e2dfd8; --line2:#d3cfc6; --dot:#c4bfb5;
   --stripe1:#eeece7; --stripe2:#f4f3ef;
-  --cu:#a86818; --cu-soft:#f4e7d6; --cu-ink:#ffffff;
+  --cu:#95590f; --cu-soft:#f4e7d6; --cu-ink:#ffffff;
   --woodfill:#d4a46a; --woodgrain:#b9874c; --corefill:#2f2c28;
   --shadow:none;
   /* Corner radius: one size for boxes, one for small controls */
@@ -84,7 +84,8 @@ footer.foot{margin-top:64px;border-top:1px solid var(--line);padding-block:34px 
 .foot p{font-size:15px;color:var(--muted);max-width:34ch}
 .foot .col{display:flex;flex-direction:column;gap:6px;font-size:15px}
 .foot .col .label{margin-bottom:4px;font-weight:600;color:var(--ink)}
-.foot .col a{text-decoration:none}
+.foot .col a{text-decoration:none;padding-block:3px}
+.fine a{padding-block:4px}
 .foot .col a:hover{text-decoration:underline}
 .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){footer.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot .about{grid-column:1/-1}}
@@ -177,11 +178,13 @@ figcaption{font-size:14px;color:var(--muted);padding:8px 2px 4px}
 .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 table.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
 table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:12px 18px;text-align:left;vertical-align:top}
-table.cmp tr:last-child td{border-bottom:0}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
+table.cmp tr:first-child td{background:var(--band)}
 table.cmp th{font:700 18px var(--head);background:var(--band)}
 table.cmp th a{text-decoration:none}
 table.cmp th a:hover{text-decoration:underline}
-table.cmp td.label{font:600 15px var(--sans);color:var(--muted);width:16%}
+table.cmp td.label,table.cmp th.label{font:600 15px var(--sans);color:var(--muted);width:16%;background:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Buttons ---------- */
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -279,6 +282,12 @@ input:focus,textarea:focus{border-color:var(--cu)}
 textarea{min-height:150px;resize:vertical}
 .hp{position:absolute;left:-9999px}
 .sidecards{display:grid;gap:14px;margin-top:24px}
+.h3{font-size:var(--t-h3);line-height:1.2}
+.formnote{margin:0;min-height:1.6em;color:var(--muted)}
+.formnote.ok{color:#3d7a3a;font-weight:600}
+.formnote.err{color:#a3271b;font-weight:600}
+@media (prefers-color-scheme:dark){.formnote.ok{color:#86c27f}.formnote.err{color:#e8735f}}
+button[disabled]{opacity:.6;cursor:wait}
 
 @media (prefers-color-scheme:dark){.sec-head.fish::after{opacity:.3;filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -321,6 +330,7 @@ textarea{min-height:150px;resize:vertical}
   .hero-bleed .btn.dark{background:var(--ink);color:var(--bg)}
   .hero-bleed .cap{position:static;text-align:left;padding:var(--s2) var(--gut) 0;color:var(--muted)}
   .bleed .photo{aspect-ratio:4/3;min-height:0}
+  .bleed.first .photo{aspect-ratio:4/3;max-height:none}
   .hero-bleed.short .photo{min-height:0}
 }
 /* Title block under a full-width bike photo */
