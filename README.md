@@ -27,7 +27,7 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 ## Where facts live
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
-- **Build time (4 to 8 weeks) and deposit (about 50%):** Ordering page only.
+- **Build time (estimated 8 weeks) and deposit (about 50%):** Ordering page only.
 - **Guarantee:** Ordering page only.
 - **Wood and damping explanation:** Why Wood only. **Process:** Workshop only.
 
@@ -38,6 +38,7 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 - **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
 - **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
 - **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
+- **Frame weight.** The site says about 5 lb; confirm after weighing a few frames.
 - **Workshop stats.** The four numbers at the top of Workshop are placeholders until better ones are chosen. The older celilocycles.com says "at least 26 machining operations" and "over 14 hours of machine time"; this site says 24+ and 10+. Pick one.
 
 ## Design notes and where to link them
