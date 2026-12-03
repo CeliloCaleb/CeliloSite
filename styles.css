@@ -359,3 +359,10 @@ textarea{min-height:150px;resize:vertical}
 .process .photo.sq{aspect-ratio:4/3}
 @media(max-width:820px){.process>article,.process>article:nth-child(even){grid-template-columns:minmax(0,1fr)}}
 .photo.contain img{object-fit:cover}
+
+/* Short looping clip beside its explanation */
+.clip{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:var(--s4);align-items:start}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--band);border:1px solid var(--line);border-radius:var(--r)}
+.clip figure{margin:0}
+.clip>p{margin-top:var(--s2)}
+@media(max-width:700px){.clip{grid-template-columns:minmax(0,1fr)}.clip video{max-width:320px}}

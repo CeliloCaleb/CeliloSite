@@ -16,7 +16,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=7`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=8`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
 
 ## Settings you must fill in (`site.js`)
 
@@ -34,7 +34,6 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 ## Still to add
 
 - **Photos.** Striped boxes mark every photo slot. Put files in `assets/`, replace each `<div class="photo">` with `<img src="../../assets/name.jpg" alt="...">` (adjust the `../` depth to the page), and keep the one-line factual caption.
-- **Lumber-rack clip.** Add it as `assets/lumber-rack.mp4` and replace the placeholder figure on the Why Wood page with a `<video controls>`.
 - **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
 - **Rocker dropout write-up** in `notes/rocker-dropout/index.html`.
 
