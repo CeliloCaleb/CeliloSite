@@ -179,7 +179,7 @@ figcaption{font-size:14px;color:var(--muted);padding:8px 2px 4px}
 table.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
 table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:12px 18px;text-align:left;vertical-align:top}
 table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
-table.cmp tr:first-child td{background:var(--band)}
+table.cmp tr:first-child td:empty{background:var(--band)}
 table.cmp th{font:700 18px var(--head);background:var(--band)}
 table.cmp th a{text-decoration:none}
 table.cmp th a:hover{text-decoration:underline}
@@ -393,3 +393,25 @@ button[disabled]{opacity:.6;cursor:wait}
 .strip figure{margin:0;min-width:0}
 .strip .photo{min-height:0;width:100%}
 .strip figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* Geometry: size picker, to-scale drawing (assets/geo.js) and table */
+.geo-box{display:grid;gap:var(--s3)}
+.geo-sizes{display:flex;flex-wrap:wrap;gap:6px}
+.geo-sizes button{font:600 15px var(--sans);min-width:52px;min-height:40px;padding:6px 12px;border:1.5px solid var(--line2);border-radius:var(--r);background:var(--card);color:var(--ink);cursor:pointer}
+.geo-sizes button:hover{border-color:var(--cu)}
+.geo-sizes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.geo-draw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+.geo-draw svg{display:block;width:100%;height:auto}
+.geo-draw text{font-family:var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.g-tube{fill:none;stroke:var(--cu);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.g-ghost{fill:none;stroke:var(--dot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g-wheel{fill:none;stroke:var(--line2);stroke-width:5}
+.g-ground{stroke:var(--line2);stroke-width:3}
+.g-ext{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 6}
+.g-dim{stroke:var(--muted);stroke-width:2.5}
+.g-bb{fill:var(--ink)}
+.geo-table td.on,.geo-table th.on{background:var(--cu-soft);font-weight:600}
+.geo-table td,.geo-table thead th{cursor:pointer;text-align:center}
+table.geo-table{min-width:620px}
+.geo-box>.muted{margin:0}
+@media(max-width:600px){table.geo-table{min-width:0;font-size:14px}table.geo-table th,table.geo-table td{padding:8px 5px}table.geo-table th.label{font-size:13px;width:auto}.geo-draw{padding:8px}}
