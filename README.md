@@ -36,6 +36,8 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 ## Where facts live
 
+- **Frame weights** (Redd about 4.5 lb, Anadromous just under 5 lb, Hookset about 5 lb), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
+
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
 - **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
@@ -48,7 +50,6 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 - **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
 - **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
 - **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
-- **Frame weight.** The site says about 5 lb; confirm after weighing a few frames.
 - **Workshop stats.** The four numbers at the top of Workshop are placeholders until better ones are chosen. The older celilocycles.com says "at least 26 machining operations" and "over 14 hours of machine time"; this site says 24+ and 10+. Pick one.
 
 ## Design notes and where to link them
