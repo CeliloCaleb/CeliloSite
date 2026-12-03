@@ -287,7 +287,7 @@ textarea{min-height:150px;resize:vertical}
 .sheet{max-width:1240px}
 /* Full-width photo with a caption under it */
 .bleed{margin:var(--s5) calc(50% - 50vw) 0}
-.bleed .photo{border:0;border-radius:0;aspect-ratio:21/9;min-height:300px;max-height:78vh}
+.bleed .photo{width:100%;border:0;border-radius:0;aspect-ratio:21/9;min-height:300px;max-height:78vh}
 .bleed.first .photo{aspect-ratio:2/1;max-height:80vh}
 .bleed .photo.tall-ish{aspect-ratio:16/8}
 .bleed figcaption{max-width:1240px;margin:0 auto;padding:var(--s2) max(18px,env(safe-area-inset-left,0px)) 0}
