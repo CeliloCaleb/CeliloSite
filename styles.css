@@ -377,3 +377,9 @@ textarea{min-height:150px;resize:vertical}
 .process>article.vid figure{order:0!important}
 .process>article.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--band);border:1px solid var(--line);border-radius:var(--r)}
 @media(max-width:820px){.process>article.vid,.process>article.vid:nth-child(even){grid-template-columns:minmax(0,1fr)}.process>article.vid video{max-width:320px}}
+
+/* Workshop photo strips: a row of captioned photos, wraps to fewer columns when narrow */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s3)}
+.strip figure{margin:0;min-width:0}
+.strip .photo{min-height:0;width:100%}
+.strip figcaption{font-size:14px;color:var(--muted);margin-top:8px}
