@@ -74,7 +74,7 @@
       SIZES.map(function (s, i) { return '<button type="button" data-i="' + i + '">' + s + "</button>"; }).join("") +
       "</div>" +
       '<figure class="geo-draw"><svg viewBox="' + [minX, -maxY, W, H].join(" ") + '" role="img" aria-label="Side-view drawing of the ' + g.name + ' frame in all five sizes, with the selected size highlighted"></svg>' +
-      "<figcaption>Drawn to scale from the numbers below, all five sizes overlaid. Tubes are drawn straight; the real frame is curved.</figcaption></figure>" +
+      "<figcaption>Drawn to scale from the numbers below, all five sizes overlaid. Tube shapes are simplified from the real frame.</figcaption></figure>" +
       '<div class="scroll"><table class="cmp geo-table"><caption class="sr">' + g.name + " geometry by size</caption></table></div>";
     var svg = box.querySelector("svg"), table = box.querySelector("table");
 
@@ -84,6 +84,35 @@
       return '<polyline class="' + c + '" points="' + [f.ra, f.bb, f.st, f.ra].map(P).join(" ") + '"/>' +
         '<polyline class="' + c + '" points="' + [f.st, f.ht, f.hb, f.bb].map(P).join(" ") + '"/>' +
         line(f.hb, f.fa, c + " fork");
+    }
+    // Organic side view of the selected size: tapered, gently curved tubes that
+    // merge at rounded joints, like the molded monocoque. Widths are in mm.
+    function tube(a, b, wa, wb, bow) {
+      var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+      var n = { x: -dy / L, y: dx / L };
+      var c = { x: (a.x + b.x) / 2 + n.x * bow, y: (a.y + b.y) / 2 + n.y * bow };
+      var off = function (p, w) { return { x: p.x + n.x * w, y: p.y + n.y * w }; };
+      var wc = (wa + wb) / 4;
+      return "M" + P(off(a, wa / 2)) + " Q" + P(off(c, wc)) + " " + P(off(b, wb / 2)) +
+        " L" + P(off(b, -wb / 2)) + " Q" + P(off(c, -wc)) + " " + P(off(a, -wa / 2)) + " Z";
+    }
+    function dot(p, r) {
+      return "M" + (p.x - r).toFixed(1) + "," + (-p.y).toFixed(1) + " a" + r + "," + r + " 0 1,0 " + 2 * r + ",0 a" + r + "," + r + " 0 1,0 " + -2 * r + ",0 Z";
+    }
+    function organic(f) {
+      var crown = { x: f.hb.x + 18 * Math.cos(rad(g.hta)), y: f.hb.y - 18 * Math.sin(rad(g.hta)) };
+      var frame = [
+        tube(f.bb, f.ra, 30, 18, 0),          // chainstay
+        tube(f.st, f.ra, 26, 16, 10),         // seatstay
+        tube(f.bb, f.st, 44, 36, 0),          // seat tube
+        tube(f.st, f.ht, 40, 46, -8),         // top tube
+        tube(f.bb, f.hb, 62, 52, 18),         // down tube
+        tube(f.ht, f.hb, 54, 60, 0),          // head tube
+        dot(f.bb, 34), dot(f.ra, 15), dot(f.st, 22), dot(f.ht, 27), dot(f.hb, 30)
+      ];
+      var fork = [tube(crown, f.fa, 40, 18, -6), dot(f.fa, 11)];
+      var paths = function (list, c) { return '<g class="' + c + '">' + list.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + "</g>"; };
+      return paths(fork, "g-fork-o") + paths(fork, "g-fork") + paths(frame, "g-wood-o") + paths(frame, "g-wood") + paths(frame, "g-grain");
     }
     function label(x, y, t, anchor, k) {
       return '<text x="' + x.toFixed(1) + '" y="' + (-y).toFixed(1) + '" text-anchor="' + (anchor || "middle") + '" style="font-size:' + (13 / k).toFixed(1) + 'px">' + t + "</text>";
@@ -101,7 +130,7 @@
       o.push('<circle class="g-wheel" cx="' + f.ra.x.toFixed(1) + '" cy="' + (-f.ra.y).toFixed(1) + '" r="' + g.wheelR.toFixed(1) + '"/>');
       o.push('<circle class="g-wheel" cx="' + f.fa.x.toFixed(1) + '" cy="' + (-f.fa.y).toFixed(1) + '" r="' + g.wheelR.toFixed(1) + '"/>');
       fs.forEach(function (ff, i) { if (i !== sel) o.push(tubes(ff, "g-ghost")); });
-      o.push(tubes(f, "g-tube"));
+      o.push(organic(f));
       // dimensions
       var top = Math.max.apply(null, g.stack) + 60;
       o.push(line({ x: 0, y: 0 }, { x: 0, y: top }, "g-ext"));
@@ -117,7 +146,8 @@
         o.push(label(10 / k, -22 / k, "BB drop " + g.drop, "start", k));
       }
       o.push('<circle class="g-bb" cx="0" cy="0" r="' + (5 / k).toFixed(1) + '"/>');
-      svg.innerHTML = o.join("");
+      svg.innerHTML = '<defs><pattern id="grain-' + box.getAttribute("data-geo") + '" patternUnits="userSpaceOnUse" width="90" height="14" patternTransform="rotate(-12)"><path d="M0,4 Q22,1 45,5 T90,4 M0,10 Q30,13 52,9 T90,11" class="g-grainline"/></pattern></defs>' + o.join("");
+      svg.querySelector(".g-grain").setAttribute("fill", "url(#grain-" + box.getAttribute("data-geo") + ")");
       box.querySelectorAll(".geo-sizes button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === sel ? "true" : "false"); });
       table.querySelectorAll("[data-c]").forEach(function (c) { c.classList.toggle("on", +c.getAttribute("data-c") === sel); });
     }

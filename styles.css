@@ -403,7 +403,12 @@ button[disabled]{opacity:.6;cursor:wait}
 .geo-draw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
 .geo-draw svg{display:block;width:100%;height:auto}
 .geo-draw text{font-family:var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
-.g-tube{fill:none;stroke:var(--cu);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.g-wood-o,.g-fork-o{fill:none;stroke:var(--woodgrain);stroke-width:7;stroke-linejoin:round}
+.g-fork-o{stroke:var(--corefill)}
+.g-wood{fill:var(--woodfill);stroke:none;fill-rule:nonzero}
+.g-fork{fill:var(--corefill);stroke:none}
+.g-grain{stroke:none;opacity:.55;pointer-events:none}
+.g-grainline{fill:none;stroke:var(--woodgrain);stroke-width:2.2}
 .g-ghost{fill:none;stroke:var(--dot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .g-wheel{fill:none;stroke:var(--line2);stroke-width:5}
 .g-ground{stroke:var(--line2);stroke-width:3}
