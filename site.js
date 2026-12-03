@@ -23,6 +23,12 @@ window.CELILO = {
       });
     }
   });
+  // Contact page: ?model=Hookset (or any text) pre-fills the "Which bike?" field.
+  try {
+    var model = new URLSearchParams(location.search).get("model");
+    var field = document.querySelector("input[name=model]");
+    if (model && field) field.value = model;
+  } catch (e) {}
   document.querySelectorAll("[data-email]").forEach(function (el) {
     if (c.email) { el.textContent = c.email; el.href = "mailto:" + c.email; }
     else { el.hidden = true; }
