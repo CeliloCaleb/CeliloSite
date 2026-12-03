@@ -16,7 +16,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=10`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=11`. After you change `styles.css` or `site.js`, change the `3` to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings are Archivo, body text is Public Sans.
 
 ## Settings you must fill in (`site.js`)
 
@@ -33,7 +33,7 @@ Styling is all in `styles.css` (light and dark). Every page links it as `styles.
 
 ## Still to add
 
-- **Photos.** Striped boxes marked "Photo to come" are open slots: the router running (Workshop, Machining), the custom latex bladder (Workshop, Tooling) and the pivoting dropout (Workshop, Dropouts). Put files in `assets/photos/`, replace the `<div class="photo">` with an `<img>` (adjust the `../` depth), and keep the one-line factual caption. Old Machining and Tooling photos are still in `assets/photos/` (`shop-cnc-bed-*`, `shop-name-cut-*`) if you want them elsewhere.
+- **Photos.** Striped boxes marked "Photo to come" are open slots: the custom latex bladder (Workshop, Tooling) and the pivoting dropout (Workshop, Dropouts). Put files in `assets/photos/`, replace the `<div class="photo">` with an `<img>` (adjust the `../` depth), and keep the one-line factual caption. Unused photos kept for later: `shop-cnc-bed-*`, `shop-name-cut-*` (old Machining and Tooling) and `shop-frame-stand-*` (finished frame on a stand).
 - **Cross-section photo** for Why Wood, "The wall". It currently shows a machined shell half; a cut tube would show the wood, carbon/Kevlar and hollow layers directly.
 - **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
 - **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
