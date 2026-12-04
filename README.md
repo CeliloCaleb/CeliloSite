@@ -17,7 +17,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=15`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=17`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
 
 ## Forms
 
@@ -36,6 +36,8 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 ## Where facts live
 
+- **Geometry:** `assets/geo.js` holds the numbers for each model (from Scott's geometry sheets) and draws the size picker, the to-scale frame drawing and the table. The Redd head tube bottom assumes a ~395mm axle-to-crown fork until Scott gives head tube lengths.
+
 - **Frame weights** (Redd about 4.5 lb, Anadromous just under 5 lb, Hookset about 5 lb), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
@@ -47,7 +49,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 - **Photos.** Striped boxes marked "Photo to come" are open slots: the custom latex bladder (Workshop, Tooling) and the pivoting dropout (Workshop, Dropouts). Put files in `assets/photos/`, replace the `<div class="photo">` with an `<img>` (adjust the `../` depth), and keep the one-line factual caption. Unused photos kept for later: `shop-cnc-bed-*`, `shop-name-cut-*` (old Machining and Tooling) and `shop-frame-stand-*` (finished frame on a stand).
 - **Cross-section photo** for Why Wood, "The wall". It currently shows a machined shell half; a cut tube would show the wood, carbon/Kevlar and hollow layers directly.
-- **Geometry charts** for the Hookset and Redd (check the Redd charts are labeled Gravel, not Hardtail). The Anadromous has none yet.
+- **Hookset geometry.** Add a `hookset` entry to `assets/geo.js` (copy the Redd one) and swap the Hookset placeholder panel for the same Sizing panel and `#geometry` section the Redd uses.
 - **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
 - **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
 - **Workshop stats.** The four numbers at the top of Workshop are placeholders until better ones are chosen. The older celilocycles.com says "at least 26 machining operations" and "over 14 hours of machine time"; this site says 24+ and 10+. Pick one.
