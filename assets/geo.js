@@ -74,7 +74,7 @@
       SIZES.map(function (s, i) { return '<button type="button" data-i="' + i + '">' + s + "</button>"; }).join("") +
       "</div>" +
       '<figure class="geo-draw"><svg viewBox="' + [minX, -maxY, W, H].join(" ") + '" role="img" aria-label="Side-view drawing of the ' + g.name + ' frame in all five sizes, with the selected size highlighted"></svg>' +
-      "<figcaption>Drawn to scale from the numbers below, all five sizes overlaid. Tube shapes are simplified from the real frame.</figcaption></figure>" +
+      "</figure>" +
       '<div class="scroll"><table class="cmp geo-table"><caption class="sr">' + g.name + " geometry by size</caption></table></div>";
     var svg = box.querySelector("svg"), table = box.querySelector("table");
 
