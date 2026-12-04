@@ -112,7 +112,7 @@
       ];
       var fork = [tube(crown, f.fa, 40, 18, -6), dot(f.fa, 11)];
       var paths = function (list, c) { return '<g class="' + c + '">' + list.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + "</g>"; };
-      return paths(fork, "g-fork-o") + paths(fork, "g-fork") + paths(frame, "g-wood-o") + paths(frame, "g-wood") + paths(frame, "g-grain");
+      return '<g class="g-frame">' + paths(fork, "g-fork-o") + paths(fork, "g-fork") + paths(frame, "g-wood-o") + paths(frame, "g-wood") + "</g>";
     }
     function label(x, y, t, anchor, k) {
       return '<text x="' + x.toFixed(1) + '" y="' + (-y).toFixed(1) + '" text-anchor="' + (anchor || "middle") + '" style="font-size:' + (13 / k).toFixed(1) + 'px">' + t + "</text>";
@@ -146,8 +146,7 @@
         o.push(label(10 / k, -22 / k, "BB drop " + g.drop, "start", k));
       }
       o.push('<circle class="g-bb" cx="0" cy="0" r="' + (5 / k).toFixed(1) + '"/>');
-      svg.innerHTML = '<defs><pattern id="grain-' + box.getAttribute("data-geo") + '" patternUnits="userSpaceOnUse" width="90" height="14" patternTransform="rotate(-12)"><path d="M0,4 Q22,1 45,5 T90,4 M0,10 Q30,13 52,9 T90,11" class="g-grainline"/></pattern></defs>' + o.join("");
-      svg.querySelector(".g-grain").setAttribute("fill", "url(#grain-" + box.getAttribute("data-geo") + ")");
+      svg.innerHTML = o.join("");
       box.querySelectorAll(".geo-sizes button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === sel ? "true" : "false"); });
       table.querySelectorAll("[data-c]").forEach(function (c) { c.classList.toggle("on", +c.getAttribute("data-c") === sel); });
     }
