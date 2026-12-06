@@ -9,50 +9,46 @@
       wheelR: 622 / 2 + 50,            // 700c x 50mm
       hta: 71, rake: 50,
       cs: 424, drop: 71,
-      // head tube bottom height above BB, from a ~395mm axle-to-crown gravel fork
-      htBottomY: 71 + 395 * Math.sin(71 * Math.PI / 180),
       torso: ["21-22", "22-23", "23-24", "24-25", "25-26"],
       inseam: ["28.5-30", "30-31.5", "31.5-33", "33-34.5", "34.5-36"],
-      stack: [520, 548, 564, 584, 612],
+      stack: [530, 558, 574, 594, 622],
       reach: [380, 388, 400, 415, 430],
-      sta: [76, 74.5, 73, 73, 73],
-      stl: [410, 443, 442, 475, 545],
-      standover: [721, 752, 779, 804, 828],
+      htLen: [107, 135, 150, 170, 195],
+      sta: [75.5, 74.5, 73, 73, 73],
+      stl: [365, 443, 455, 475, 500],
+      frontCenter: [595, 603, 620, 642, 667],
+      standover: [726, 752, 750, 804, 842],
       crank: [165, 165, 170, 172.5, 175],
       dropper: [125, 125, 150, 150, 150],
-      tire: "700c x 50mm"
+      trail: [["Trail, 45mm tire", 72], ["Trail, 50mm tire", 74]]
     },
     anadromous: {
       name: "Anadromous",
       wheelR: 622 / 2 + 2.3 * 25.4,    // 29 x 2.3"
       hta: 69, rake: 60,
       cs: 429, drop: 71,
-      // from the listed head tube lengths (M 145, L 166.5)
-      htBottomY: 574 - 145 * Math.sin(69 * Math.PI / 180),
       torso: ["21-22", "22-23", "23-24", "24-25", "25-26"],
       inseam: ["28.5-30", "30-31.5", "31.5-33", "33-34.5", "34.5-36"],
       stack: [530, 558, 574, 594, 622],
       reach: [380, 388, 400, 415, 430],
-      sta: [76, 74.5, 73, 73, 73],
-      stl: [410, 443, 442, 475, 545],
-      standover: [721, 752, 779, 804, 828],
+      htLen: [107, 117, 134, 165, 185],
+      sta: [75.5, 74.5, 73, 73, 73],
+      stl: [369, 404, 407, 438, 475],
+      standover: [729, 766, 776, 798, 822],
       crank: [165, 165, 170, 172.5, 175],
       dropper: [125, 125, 150, 150, 150],
-      tire: '29 x 2.3"'
+      trail: [['Trail, 2.3" tire', 80]]
     }
   };
 
   var rad = function (d) { return d * Math.PI / 180; };
-  function trail(g) {
-    return (g.wheelR * Math.cos(rad(g.hta)) - g.rake) / Math.sin(rad(g.hta));
-  }
   function frame(g, i) {
     var a = rad(g.hta), s = rad(g.sta[i]);
     var ra = { x: -Math.sqrt(g.cs * g.cs - g.drop * g.drop), y: g.drop };
     var st = { x: -g.stl[i] * Math.cos(s), y: g.stl[i] * Math.sin(s) };
     var ht = { x: g.reach[i], y: g.stack[i] };
-    var htl = (g.stack[i] - g.htBottomY) / Math.sin(a);
-    var hb = { x: ht.x + htl * Math.cos(a), y: g.htBottomY };
+    var htl = g.htLen[i];
+    var hb = { x: ht.x + htl * Math.cos(a), y: ht.y - htl * Math.sin(a) };
     var fa = { x: ht.x + (g.stack[i] - g.drop) / Math.tan(a) + g.rake / Math.sin(a), y: g.drop };
     return { ra: ra, st: st, ht: ht, hb: hb, fa: fa, bb: { x: 0, y: 0 } };
   }
@@ -151,26 +147,27 @@
       table.querySelectorAll("[data-c]").forEach(function (c) { c.classList.toggle("on", +c.getAttribute("data-c") === sel); });
     }
 
+    var same = function (v) { return SIZES.map(function () { return v; }); };
     var rows = [
       ["Fits inseam (in)", g.inseam], ["Fits torso (in)", g.torso],
       ["Reach", g.reach], ["Stack", g.stack],
-      ["Head tube angle", SIZES.map(function () { return g.hta + "°"; })],
+      ["Head tube length", g.htLen],
+      ["Head tube angle", same(g.hta + "°")],
       ["Seat tube angle", g.sta.map(function (v) { return v + "°"; })],
       ["Seat tube length", g.stl],
-      ["Chainstay", SIZES.map(function () { return g.cs; })],
-      ["BB drop", SIZES.map(function () { return g.drop; })],
-      ["Fork rake", SIZES.map(function () { return g.rake; })],
-      ["Trail, " + g.tire, SIZES.map(function () { return Math.round(trail(g)); })],
-      ["Standover", g.standover],
-      ["Crank length", g.crank],
-      ["Dropper travel", g.dropper]
+      ["Chainstay", same(g.cs)],
+      ["BB drop", same(g.drop)]
     ];
+    if (g.frontCenter) rows.push(["Front center", g.frontCenter]);
+    rows.push(["Fork rake", same(g.rake)]);
+    g.trail.forEach(function (t) { rows.push([t[0], same(t[1])]); });
+    rows.push(["Standover", g.standover], ["Crank length", g.crank], ["Dropper travel", g.dropper]);
     table.insertAdjacentHTML("beforeend",
       "<thead><tr><td></td>" + SIZES.map(function (s, i) { return '<th scope="col" data-c="' + i + '">' + s + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) {
         return '<tr><th scope="row" class="label">' + r[0] + "</th>" + r[1].map(function (v, i) { return '<td data-c="' + i + '">' + v + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody>");
-    box.insertAdjacentHTML("beforeend", '<p class="muted small">Lengths in millimeters unless noted. Trail is calculated from the head angle, fork rake and tire size.</p>');
+    box.insertAdjacentHTML("beforeend", '<p class="muted small">Lengths in millimeters unless noted.</p>');
 
     box.querySelector(".geo-sizes").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;

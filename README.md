@@ -36,9 +36,9 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 ## Where facts live
 
-- **Geometry:** `assets/geo.js` holds the numbers for each model (from Scott's geometry sheets) and draws the size picker, the to-scale frame drawing and the table. The Redd head tube bottom assumes a ~395mm axle-to-crown fork until Scott gives head tube lengths.
+- **Geometry:** `assets/geo.js` holds the numbers for each model (from Scott's geometry sheets) and draws the size picker, the to-scale frame drawing and the table. Head tube lengths come from the sheets, so the drawing no longer assumes a fork length.
 
-- **Frame weights** (Redd about 4.5 lb, Anadromous just under 5 lb, Hookset about 5 lb), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
+- **Frame weights** (averages: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; wood species changes them slightly), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
 - **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
