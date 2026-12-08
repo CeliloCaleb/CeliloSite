@@ -128,7 +128,7 @@ section{padding-block:var(--s5) var(--s2)}
 .photo .label{position:absolute;left:12px;bottom:12px;background:var(--card);color:var(--ink);font-size:13px;padding:3px 10px;border-radius:var(--r-sm);box-shadow:0 1px 2px rgba(0,0,0,.14);max-width:calc(100% - 24px)}
 .photo.tall{min-height:320px;height:100%}
 .photo.has-img{background:var(--band)}
-.photo.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.has-img img{display:block;width:100%;height:100%;object-fit:cover}
 .photo.wide.has-img{aspect-ratio:21/9}
 .photo.tall.has-img{min-height:340px}
 .photo.sq{min-height:0;aspect-ratio:4/3}
