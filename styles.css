@@ -417,3 +417,44 @@ button[disabled]{opacity:.6;cursor:wait}
 table.geo-table{min-width:620px}
 .geo-box>.muted{margin:0}
 @media(max-width:600px){table.geo-table{min-width:0;font-size:14px}table.geo-table th,table.geo-table td{padding:8px 5px}table.geo-table th.label{font-size:13px;width:auto}.geo-draw{padding:8px}}
+/* Phones: the photo itself carries its shape, so every photo is full width and the same height
+   even where Safari mis-sizes aspect-ratio boxes inside grid or flex layouts */
+@media(max-width:820px){
+  .card .photo,.bleed .photo{aspect-ratio:auto;height:auto;min-height:0;max-height:none}
+  .card .photo img{height:auto;aspect-ratio:3/2}
+  .card.mini .photo img{aspect-ratio:4/3}
+  .bleed .photo img{height:auto;aspect-ratio:4/3}
+  .strip .photo img,.split .photo img,.process .photo img,.photo.sq img{height:auto;aspect-ratio:inherit}
+}
+/* Photo slots still waiting for a photo stay hidden on the public site */
+figure:has(>.photo:not(.has-img)){display:none}
+@media(max-width:820px){
+  /* Contact: the form comes right after the intro on phones */
+  .contact-grid>.cell{display:contents}
+  .contact-grid{row-gap:0}
+  .contact-grid>.panel{order:1;margin-top:var(--s4)}
+  .contact-grid>.cell>figure,.contact-grid .sidecards{order:2}
+  .contact-grid>.cell>figure{margin-top:var(--s5)!important}
+  /* Bigger tap targets */
+  .foot .col a,.fine a{padding-block:10px;display:inline-block}
+  .foot .col{gap:0}
+  .crumb a{padding-block:10px;display:inline-block}
+  .crumb{margin-bottom:0}
+  .textlink{padding-block:10px;display:inline-block}
+  header nav a{padding:11px 0}
+}
+/* Comparison table: one block per spec on phones, each model labelled */
+@media(max-width:640px){
+  .scroll:has(>table.cmp){overflow:visible}
+  table.cmp{min-width:0;display:block;font-size:16px}
+  table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block}
+  table.cmp tr:first-child{display:none}
+  table.cmp tr{border-bottom:1px solid var(--line);padding:12px 16px}
+  table.cmp tr:last-child{border-bottom:0}
+  table.cmp th,table.cmp td{border:0;padding:2px 0}
+  table.cmp th.label{width:auto;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;color:var(--cu)}
+  table.cmp td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+  table.cmp td::before{content:attr(data-label);font-weight:600;color:var(--ink)}
+}
+.process>article:has(>figure>.photo:not(.has-img)){grid-template-columns:minmax(0,1fr)}
+.process>article:has(>figure>.photo:not(.has-img)) .txt{max-width:70ch}
