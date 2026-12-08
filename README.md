@@ -51,7 +51,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 - **Cross-section photo** for Why Wood, "The wall". It currently shows a machined shell half; a cut tube would show the wood, carbon/Kevlar and hollow layers directly.
 - **Hookset geometry.** Add a `hookset` entry to `assets/geo.js` (copy the Redd one) and swap the Hookset placeholder panel for the same Sizing panel and `#geometry` section the Redd uses.
 - **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
-- **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
+- **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood-composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
 - **Workshop stats.** The four numbers at the top of Workshop are placeholders until better ones are chosen. The older celilocycles.com says "at least 26 machining operations" and "over 14 hours of machine time"; this site says 24+ and 10+. Pick one.
 
 ## Design notes and where to link them
