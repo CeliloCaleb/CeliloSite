@@ -273,6 +273,52 @@ table.cmp td.label,table.cmp th.label{font:600 15px var(--sans);color:var(--mute
 .cta p{margin:0}
 .cta .btns{margin-top:0}
 
+/* ---------- Price estimate (model pages) ---------- */
+/* Pure CSS: the package radios swap the estimate shown, no JavaScript. Without :has() every package shows as a list. */
+.est{display:grid;gap:var(--s3);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
+.est h2{margin:0 0 6px;font-size:clamp(24px,3vw,28px)}
+.est-head p{margin:0;color:var(--muted)}
+.est-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;min-width:0}
+.est-pick{max-width:600px}
+.est-pick legend{position:absolute;left:-9999px}
+.est-pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0;border:0}
+.est-pick label{display:block;text-align:center;padding:10px 6px;font:600 15px/1.25 var(--sans);cursor:pointer;border-left:1px solid var(--line2);color:var(--muted);user-select:none}
+.est-pick input:first-of-type+label{border-left:0}
+.est-pick label:hover{color:var(--ink);background:var(--band)}
+.est-pick input:checked+label{background:var(--ink);color:var(--bg)}
+.est-pick input:focus-visible+label{outline:3px solid var(--cu);outline-offset:-3px}
+.est-out{display:grid;border-top:1px solid var(--line);padding-top:var(--s3)}
+.est-opt+.est-opt{margin-top:var(--s3)}
+.est-opt .est-name{display:block;font:500 14px/1.4 var(--sans);color:var(--muted)}
+.est-opt .est-price{display:block;font:700 clamp(30px,6vw,38px)/1.1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 8px}
+.est-opt p{margin:0 0 4px}
+.est-opt .small{color:var(--muted)}
+@supports selector(:has(a)){
+  /* All packages share one grid cell so the box keeps the height of the longest one and doesn't jump. */
+  .est-opt{visibility:hidden}
+  .est-opt{grid-area:1/1}
+  .est-opt+.est-opt{margin-top:0}
+  .est:has(#est-1:checked) .est-opt[data-p="1"],.est:has(#est-2:checked) .est-opt[data-p="2"],
+  .est:has(#est-3:checked) .est-opt[data-p="3"],.est:has(#est-4:checked) .est-opt[data-p="4"]{visibility:visible}
+}
+@supports not selector(:has(a)){.est-pick{display:none}}
+.est-build{margin-top:var(--s2)}
+.est-build summary{cursor:pointer;font:600 15px/1.4 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--cu);text-underline-offset:3px;width:max-content;padding:4px 0}
+.est-build summary:hover{color:var(--cu)}
+.est-build dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:6px 12px;margin:var(--s2) 0 0;font-size:15px;line-height:1.4}
+.est-build dt{color:var(--muted)}
+.est-build dd{margin:0}
+.est-build .small{margin-top:var(--s2)}
+.est-note{margin:0;max-width:none;font-size:var(--t-small);color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s3)}
+.est .btns{margin-top:0}
+@media(max-width:480px){
+  .est{padding:var(--s3)}
+  .est-pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .est-pick label:nth-of-type(3){border-left:0}
+  .est-pick label:nth-of-type(n+3){border-top:1px solid var(--line2)}
+  .est .btns .btn{flex:1;text-align:center}
+}
+
 /* ---------- Forms ---------- */
 form{display:grid;gap:14px}
 label{display:grid;gap:5px}

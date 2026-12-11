@@ -41,6 +41,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 - **Frame weights** (averages: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; wood species changes them slightly), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
+- **Price estimates by package:** the "What a ... costs" box near the bottom of each model page (`bikes/redd/`, `bikes/anadromous/`, `bikes/hookset/`). Four packages (Frame, Mechanical, Electronic, Top), each with a rounded price. They are plain HTML, so edit the numbers in each page; no JavaScript involved. Keep the frame price in step with Home and Ordering.
 - **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
 - **Wood and damping explanation:** Why Wood only. **Process:** Workshop only.
