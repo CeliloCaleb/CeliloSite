@@ -302,6 +302,13 @@ table.cmp td.label,table.cmp th.label{font:600 15px var(--sans);color:var(--mute
   .est:has(#est-3:checked) .est-opt[data-p="3"],.est:has(#est-4:checked) .est-opt[data-p="4"]{visibility:visible}
 }
 @supports not selector(:has(a)){.est-pick{display:none}}
+.est-build{margin-top:var(--s2)}
+.est-build summary{cursor:pointer;font:600 15px/1.4 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--cu);text-underline-offset:3px;width:max-content;padding:4px 0}
+.est-build summary:hover{color:var(--cu)}
+.est-build dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:6px 12px;margin:var(--s2) 0 0;font-size:15px;line-height:1.4}
+.est-build dt{color:var(--muted)}
+.est-build dd{margin:0}
+.est-build .small{margin-top:var(--s2)}
 .est-note{margin:0;max-width:none;font-size:var(--t-small);color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s3)}
 .est .btns{margin-top:0}
 @media(max-width:480px){
