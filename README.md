@@ -17,7 +17,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=17`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=20`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
 
 ## Forms
 
@@ -41,6 +41,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 - **Frame weights** (averages: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; wood species changes them slightly), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
+- **Price estimates by package:** the "What a ... costs" box near the bottom of each model page (`bikes/redd/`, `bikes/anadromous/`, `bikes/hookset/`). Four packages (Frame, Mechanical, Electronic, Top), each with a rounded price. They are plain HTML, so edit the numbers in each page; no JavaScript involved. Keep the frame price in step with Home and Ordering.
 - **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
 - **Wood and damping explanation:** Why Wood only. **Process:** Workshop only.
