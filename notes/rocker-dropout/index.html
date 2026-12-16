@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rocker Dropout | Celilo Cycles</title>
-<meta name="description" content="Design note: the spherically indexed rocker dropout.">
+<meta name="description" content="Design note: how the optional pivoting dropout on Celilo frames locks its position under motor and belt torque.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Celilo Cycles">
 <meta property="og:title" content="Rocker Dropout | Celilo Cycles">
-<meta property="og:description" content="Design note: the spherically indexed rocker dropout.">
+<meta property="og:description" content="Design note: how the optional pivoting dropout on Celilo frames locks its position under motor and belt torque.">
 <meta property="og:url" content="https://celilocycles.com/notes/rocker-dropout/">
 <meta property="og:image" content="https://celilocycles.com/assets/photos/hero-anadromous-1200.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../styles.css?v=24">
+<link rel="stylesheet" href="../../styles.css?v=25">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,16 +31,16 @@
 <p class="lead">A rocker dropout pivots, so the rear wheel can be moved and aligned without changing the frame. It's an option on Celilo frames, not standard. The hard part is making it stay put once it's set. This note covers how Scott designed it.</p>
 <h2>What it has to do</h2>
 <p>The dropout holds the rear axle and the derailleur hanger. We make our own because we couldn't find one that fit cleanly with how the frame is designed and built. Rocking it moves the axle along an arc, which sets chain or belt tension and lets each frame be aligned in the shop. Once it's set, it has to hold that position under every load the rear wheel sees, on both the drive side and the non-drive side.</p>
-<p>We chose a rocker over a sliding dropout for three reasons. The pivot already fixes four of the six ways the dropout could move, which leaves only its rotation to lock. A sliding dropout usually has a bolt to stop it moving toward the bottom bracket but little to stop it moving away, and belt drives pull hard in that direction. And a sliding dropout has to move in a straight line, which keeps the stays wide where your heels pass.</p>
+<p>We chose a rocker over a sliding dropout for three reasons. The pivot already fixes four of the six ways the dropout could move, so there's far less left to lock. A sliding dropout usually has a bolt to stop it moving toward the bottom bracket but little to stop it moving away, and belt drives pull hard in that direction. And a sliding dropout has to move in a straight line, which keeps the stays wide where your heels pass.</p>
 <h2>The problem: slip</h2>
 <p>Most adjustable dropouts are held by clamping force plus a set screw or stopper bolt. We found that even a little backlash in that kind of setup is enough to let a dropout pivot.</p>
-<p>Our own e-bike made the problem obvious. A motor puts a lot of torque into the rear end the moment it engages, even when you hardly press the pedal, and that was enough to shake a clamped dropout loose on both sides. People running belt-drive e-bikes report the same struggle with keeping adjustment.</p>
+<p>Our own e-bike made the problem obvious. A motor puts a lot of torque into the rear end the moment it engages, even when you hardly press the pedal, and that was enough to shake a clamped dropout loose on both sides. Riders with belt-drive e-bikes report the same trouble keeping their adjustment.</p>
 <h2>What didn't work</h2>
 <p>We tried clamping alone, stopper bolts, and a captured threaded rod with a barrel nut that we hoped would allow precise adjustment. Clamping alone slipped unless sandpaper went between the faces. The threaded rod had too much backlash and never locked in reliably.</p>
 <h2>The serrated interface</h2>
 <p>The current dropout meets the frame at a serrated interface, a bit like gear teeth, with a matching serrated chip set into the frame. The serrations lock the dropout mechanically at the chosen position, so it can't creep under torque the way a friction joint can. Since the change to serrations, our e-bike hasn't moved a dropout.</p>
-<p>The serrations sit on a roughly spherical surface instead of a flat one, which is the "spherically indexed" part. Going back to Boost spacing on the Anadromous gave more heel rub than we liked, and the curved face lets the chainstay start curving in toward the middle of the bike sooner. An unexpected bonus: the curved face has a lot more contact area than a flat one, so the joint is stronger. The current design gives about 23mm of adjustment.</p>
-<p>It isn't meant as a fix for every bike. It's the answer to the problem we had: a pivoting dropout that has to hold its position under motor torque, made in-house in solid carbon.</p>
+<p>The serrations sit on a roughly spherical surface instead of a flat one, which is the "spherically indexed" part. Boost spacing on the Anadromous put the chainstays closer to riders' heels than we liked, and the curved face lets each chainstay start curving in toward the middle of the bike sooner. An unexpected bonus: the curved face has a lot more contact area than a flat one, so the joint is stronger. The current design gives about 23mm of adjustment.</p>
+<p>It isn't meant as a fix for every bike. It's the answer to the problem we had: a pivoting dropout that has to hold its position under motor torque, made in-house, all in carbon.</p>
 <p><a class="textlink" href="../">All design notes</a></p>
 </div></section>
 
