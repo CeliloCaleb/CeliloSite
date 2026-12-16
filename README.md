@@ -17,7 +17,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=22`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=25`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, SIL Open Font License) live in `assets/`. Headings and body text are both IBM Plex Sans.
 
 ## Forms
 
@@ -38,9 +38,11 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 - **Geometry:** `assets/geo.js` holds the numbers for each model (from Scott's geometry sheets) and draws the size picker, the to-scale frame drawing and the table. Head tube lengths come from the sheets, so the drawing no longer assumes a fork length.
 
-- **Frame weights** (averages: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; wood species changes them slightly), **12mm rear thru-axle** and **180mm rotor clearance:** each model page's spec list, the Bikes comparison table, the Redd key facts, and Why Wood (weight range only).
+- **Frame weights** (averages for a size M: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; wood species changes them slightly): each model page's spec list, the Bikes comparison table, the Redd key facts and photo caption, the Hookset photo caption, Home ("Can it compare") and Why Wood (weight range only).
+- **Specs shared by every frame** (12mm rear thru-axle, 180mm rotors, BSA threaded bottom bracket, 31.6mm seatpost, full internal routing, UDH or optional all-carbon pivoting UDH dropout): each model page's spec list and the "All three" row of the Bikes comparison table.
+- **Dropper travel** (Redd and Anadromous 125mm on XS and S, 150mm on M to XL; Hookset up to 175mm): spec lists, the model cards on Home and Bikes, the Bikes table, and the Anadromous and Hookset key facts. The Redd and Anadromous numbers also live in `assets/geo.js`.
 
-- **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page. Change both.
+- **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page, and the frame price ("About $4,000") is the first package in each model page's price box. Change all five together.
 - **Price estimates by package:** the "What a ... costs" box near the bottom of each model page (`bikes/redd/`, `bikes/anadromous/`, `bikes/hookset/`). Four packages (Frame, Mechanical, Electronic, Top), each with a rounded price. They are plain HTML, so edit the numbers in each page; no JavaScript involved. Keep the frame price in step with Home and Ordering.
 - **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
@@ -48,12 +50,32 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 ## Still to add
 
-- **Photos.** Striped boxes marked "Photo to come" are open slots: the custom latex bladder (Workshop, Tooling) and the pivoting dropout (Workshop, Dropouts). Put files in `assets/photos/`, replace the `<div class="photo">` with an `<img>` (adjust the `../` depth), and keep the one-line factual caption. Unused photos kept for later: `shop-cnc-bed-*`, `shop-name-cut-*` (old Machining and Tooling) and `shop-frame-stand-*` (finished frame on a stand).
+- **Photos.** The Workshop steps "Dropouts and alignment" and "Tooling" are text-only (`<article class="text-only">`) until there's a photo of the pivoting dropout and of a latex or nylon bladder. To add one, remove `class="text-only"` and put a figure before the `.txt` div, like the Layup step: `<figure><div class="photo has-img sq"><img src="../assets/photos/FILE.jpg" alt="..." loading="lazy" decoding="async"></div><figcaption>One factual line</figcaption></figure>`. Unused photos kept for later: `shop-name-cut-*` (old Tooling).
 - **Cross-section photo** for Why Wood, "The wall". It currently shows a machined shell half; a cut tube would show the wood, carbon/Kevlar and hollow layers directly.
-- **Hookset geometry.** Add a `hookset` entry to `assets/geo.js` (copy the Redd one) and swap the Hookset placeholder panel for the same Sizing panel and `#geometry` section the Redd uses.
-- **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section, marked with a TODO comment.
+- **Hookset geometry.** Add a `hookset` entry to `assets/geo.js` (copy the Redd one), add a `#geometry` section like the Redd's, and point the Hookset Sizing panel's link at `#geometry`.
+- **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section with this template, pasted after the section's `.cta` div:
+
+```text
+     To list a bike, copy the <div class="models"> block below into the "Bikes available now" section
+     just above (between its last </div> and </section>, outside this comment) and fill in the CAPS fields. One <a class="card wide"> per bike.
+     Photo: put a side-view photo in assets/photos/ (about 1600px wide plus an 800px copy). Keep the alt text factual.
+     The button opens the contact form with the bike named in the "Which bike?" field (use %20 for spaces).
+     When the bike sells, delete its card. With no cards left, the section still shows the "Ask what's available" button.
+
+<div class="models" style="margin-top:16px">
+  <a class="card wide" href="../contact/?model=MODEL%20SIZE%20available%20now">
+    <div class="photo has-img"><img src="../assets/photos/FILE-1600.jpg" srcset="../assets/photos/FILE-800.jpg 800w, ../assets/photos/FILE-1600.jpg 1600w" sizes="(max-width:820px) 100vw, 780px" alt="MODEL, side view, DESCRIBE FINISH AND SETTING" loading="lazy" decoding="async"></div>
+    <div class="txt">
+      <span class="num">Size SIZE</span><b>MODEL</b><span class="kind">Frame only / Complete bike / Demo bike</span>
+      <p class="best">ONE OR TWO SENTENCES: wood species and finish, the build (drivetrain, wheels, tires, fork), and any wear if it's a demo bike.</p>
+      <div class="specs"><span>WEIGHT lb frame</span><span>$PRICE, shipping quoted</span></div>
+      <span class="go">Ask about this bike</span>
+    </div>
+  </a>
+</div>
+```
 - **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood-composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
-- **Workshop stats.** The four numbers at the top of Workshop are placeholders until better ones are chosen. The older celilocycles.com says "at least 26 machining operations" and "over 14 hours of machine time"; this site says 24+ and 10+. Pick one.
+- **Workshop stats.** The site says 24+ machining operations and 10+ hours of router time (also "more than two dozen" and "well over ten hours" in the Machining step). The older celilocycles.com says "at least 26" and "over 14 hours". Switch all four spots if Scott confirms the higher numbers.
 
 ## Design notes and where to link them
 
@@ -63,7 +85,7 @@ Each note lives at `notes/<name>/index.html` and is listed on `notes/index.html`
 <aside class="related"><span class="label">Design note</span><a href="../notes/rocker-dropout/">Spherically indexed rocker dropout</a><span>How the pivoting dropout locates and aligns the rear wheel.</span></aside>
 ```
 
-Suggested placements for the rocker dropout note: Workshop > Dropouts and alignment, the Dropouts row on each bike page, and the Why Wood page if the note discusses materials. Don't link a note until its page has real content.
+The rocker dropout note is linked from Workshop > Dropouts and alignment, the Design notes list and every footer. Other good spots: the Dropouts row on each bike page. Don't link a note until its page has real content.
 
 ## Hosting
 
