@@ -513,3 +513,7 @@ figure:has(>.photo:not(.has-img)){display:none}
 }
 .process>article:has(>figure>.photo:not(.has-img)){grid-template-columns:minmax(0,1fr)}
 .process>article:has(>figure>.photo:not(.has-img)) .txt{max-width:70ch}
+.quote{margin:0;max-width:46rem;border-left:3px solid var(--cu);padding:0 0 0 var(--s4)}
+.quote blockquote{margin:0}
+.quote blockquote p{font-size:var(--t-lead);line-height:1.5;margin:0 0 var(--s2)}
+.quote figcaption{color:var(--muted);font-size:var(--t-small);margin-top:var(--s2)}
