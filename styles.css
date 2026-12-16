@@ -255,9 +255,38 @@ table.cmp td.label,table.cmp th.label{font:600 15px var(--sans);color:var(--mute
 .x-grain{fill:none;stroke:var(--woodgrain);stroke-width:1}
 .x-core{fill:var(--corefill)}
 .x-hollow{fill:var(--card);stroke:var(--line2)}
-.d-axis{stroke:var(--line2);stroke-width:1}
-.d-ring{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
-.d-damp{fill:none;stroke:var(--cu);stroke-width:2.5}
+
+/* Damping range chart (Why Wood). Bars are placed on a log scale from 0.0001 to 0.03. */
+.damp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4) var(--s4) var(--s3)}
+.damp-head h4{margin:0 0 2px;font-size:var(--t-h3)}
+.damp-head p{margin:0 0 var(--s4);font-size:var(--t-small);color:var(--muted)}
+.damp-rows{display:grid;gap:18px}
+.damp-row{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:var(--s3);align-items:center}
+.damp-name{display:flex;flex-direction:column;line-height:1.3}
+.damp-name b{font-weight:600;font-size:16px}
+.damp-name span{white-space:nowrap;font-size:var(--t-small);color:var(--muted);font-variant-numeric:tabular-nums}
+.damp-track,.damp-axis{position:relative;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/40.4% 100% repeat-x}
+.damp-track{height:14px}
+.damp-bar{position:absolute;top:0;bottom:0;background:var(--dot);border-radius:var(--r-sm)}
+.damp-row.wood .damp-bar{background:var(--cu)}
+.damp-row.wood .damp-bar.soft{background:var(--cu-soft);border-radius:0 var(--r-sm) var(--r-sm) 0}
+.damp-row.wood .damp-bar:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}
+.damp-note{grid-column:2;margin:6px 0 0;font-size:13px;color:var(--muted)}
+.damp-axis{height:22px;margin:10px 0 0 calc(220px + var(--s3));background:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.damp-axis span{position:absolute;top:4px;transform:translateX(-50%)}
+.damp-axis span:first-child{transform:none}
+.damp figcaption{border-top:1px solid var(--line);margin-top:var(--s3);padding:var(--s3) 0 0}
+@media(max-width:600px){
+  .damp{padding:var(--s3)}
+  .damp-row{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .damp-name{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+  .damp-note{grid-column:1;margin:0}
+  .damp-axis{margin-left:0}
+}
+.sources{margin:0 0 22px;font-size:var(--t-small);color:var(--muted)}
+.sources summary{cursor:pointer;font-weight:600;color:var(--ink);padding:4px 0}
+.sources ol{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.sources a{color:var(--ink)}
 
 /* ---------- Notes list ---------- */
 .notelist{display:grid;gap:12px}
