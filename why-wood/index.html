@@ -18,7 +18,7 @@
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=23">
+<link rel="stylesheet" href="../styles.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,15 +40,16 @@
 <div class="pair"><div><h4>Flex</h4><p>How far a tube bends under load.</p></div><div><h4>Damping</h4><p>How quickly the frame stops vibrating after a hit.</p></div></div>
 <p>Carbon fiber is stiff and light, and it carries vibration well. Wood is viscoelastic: it deforms slightly under load and turns some of that energy into heat.</p><p>Flex and damping aren't the same thing. A frame can feel comfortable because it flexes: it deflects over a bump and springs back, returning most of that energy. Damping turns part of the energy into heat instead, so the vibration dies out sooner without the frame having to be soft. The carbon keeps the frame stiff where you pedal, and the wood adds a higher-damping layer to the outside of the wall.</p>
 <figure class="damp" aria-labelledby="damp-t">
-<div class="damp-head"><h4 id="damp-t">Damping of the raw materials</h4><p>Loss factor: the share of vibration energy a material turns into heat on each cycle. Log scale, so each gridline is ten times the last.</p></div>
+<div class="damp-head"><h4 id="damp-t">Damping of the raw materials</h4><p>Loss factor: the share of vibration energy a material turns into heat on each cycle. Longer bar, more damping.</p></div>
 <div class="damp-rows" role="list">
-<div class="damp-row wood" role="listitem"><div class="damp-name"><b>Wood</b><span>0.006 to 0.03</span></div><div class="damp-track"><i class="damp-bar" style="left:71.8%;width:9%" title="Dry spruce, measured: 0.006 to 0.010"></i><i class="damp-bar soft" style="left:80.8%;width:19.2%" title="Warm or damp wood: up to about 0.03"></i></div><p class="damp-note">Solid: dry spruce, measured [2]. Light: warm or damp wood [1].</p></div>
-<div class="damp-row" role="listitem"><div class="damp-name"><b>Steel alloy</b><span>0.001 to 0.008</span></div><div class="damp-track"><i class="damp-bar" style="left:40.4%;width:36.4%"></i></div></div>
-<div class="damp-row" role="listitem"><div class="damp-name"><b>Aluminum alloy</b><span>0.0001 to 0.0024</span></div><div class="damp-track"><i class="damp-bar" style="left:0;width:55.7%"></i></div></div>
-<div class="damp-row" role="listitem"><div class="damp-name"><b>Carbon/epoxy, along fibers</b><span>0.0002 to 0.001</span></div><div class="damp-track"><i class="damp-bar" style="left:15.3%;width:25.1%"></i></div></div>
+<div class="damp-row wood" role="listitem"><div class="damp-name"><b>Wood</b><span>0.006 to 0.03</span></div><div class="damp-track"><i class="damp-bar" style="left:20%;width:13.3%" title="Dry spruce, measured: 0.006 to 0.010"></i><i class="damp-bar soft" style="left:33.3%;width:66.7%" title="Warm or damp wood: up to about 0.03"></i></div><p class="damp-note">Solid: dry spruce, measured [2]. Light: warm or damp wood [1].</p></div>
+<div class="damp-row" role="listitem"><div class="damp-name"><b>Steel alloy</b><span>0.001 to 0.008</span></div><div class="damp-track"><i class="damp-bar" style="left:3.3%;width:23.4%"></i></div></div>
+<div class="damp-row" role="listitem"><div class="damp-name"><b>Titanium alloy</b><span>0.0002 to 0.0018</span></div><div class="damp-track"><i class="damp-bar" style="left:0.7%;width:5.3%"></i></div></div>
+<div class="damp-row" role="listitem"><div class="damp-name"><b>Aluminum alloy</b><span>0.0001 to 0.0024</span></div><div class="damp-track"><i class="damp-bar" style="left:0.3%;width:7.7%"></i></div></div>
+<div class="damp-row" role="listitem"><div class="damp-name"><b>Carbon/epoxy, along fibers</b><span>0.0002 to 0.001</span></div><div class="damp-track"><i class="damp-bar" style="left:0.7%;width:2.6%"></i></div></div>
 </div>
-<div class="damp-axis" aria-hidden="true"><span style="left:0">0.0001</span><span style="left:40.4%">0.001</span><span style="left:80.8%">0.01</span></div>
-<figcaption>Material samples, not whole frames. Carbon damps more when it's loaded across the fibers [4], so a real carbon frame layup sits higher than its bar here. Steel overlaps the low end of wood. Values converted to loss factor from published damping ratios and logarithmic decrement [1–3].</figcaption>
+<div class="damp-axis" aria-hidden="true"><span style="left:0">0</span><span style="left:33.3%">0.01</span><span style="left:66.7%">0.02</span><span style="left:100%">0.03</span></div>
+<figcaption>Material samples, not whole frames. Carbon damps more when it's loaded across the fibers [4], so a real carbon frame layup sits higher than its bar here. Steel overlaps the low end of wood. Values converted to loss factor from published damping ratios and logarithmic decrement [1–3, 7].</figcaption>
 </figure>
 <p>What this doesn't show is a finished frame. Nobody has published a damping test of a wood wall over carbon, and we haven't measured one either. The closest study used flax, another natural plant fiber, on the outside of carbon test beams: one outer flax layer raised damping by about 55%, two by about 94%, at the cost of some stiffness [5]. Our wood sits in that same outside position. How a bike feels also depends on tires, fork, bar, saddle and the trail, and at your hands the fork and bar matter more than the frame [6].</p>
 <details class="sources"><summary>Sources</summary><ol>
@@ -58,6 +59,7 @@
 <li>Treviso, A., Van Genechten, B., Mundo, D., Tournour, M. (2015). <a href="https://doi.org/10.1016/j.compositesb.2015.03.081">Damping in composite materials: properties and models</a>. <i>Composites Part B</i> 78, 144–152.</li>
 <li>Fairlie, G., Njuguna, J. (2020). <a href="https://doi.org/10.3390/fib8100064">Damping properties of flax/carbon hybrid epoxy/fibre-reinforced composites</a>. <i>Fibers</i> 8(10), 64.</li>
 <li>Lépine, J., Champoux, Y., Drouet, J.-M. (2015). <a href="https://doi.org/10.1007/s12283-014-0168-9">The relative contribution of road bicycle components on vibration induced to the cyclist</a>. <i>Sports Engineering</i> 18(2).</li>
+<li>Goyal, K., Rueger, Z., Davis, E., Lakes, R.S. (2022). <a href="https://silver.neep.wisc.edu/~lakes/TiAlloyLattDamppre.pdf">Viscoelastic damping and wave cut off of titanium alloy and lattices</a>. <i>Advanced Engineering Materials</i> 24(11), 2200491. Solid titanium alloy rods, tan δ 0.00018 to 0.0007.</li>
 </ol></details>
 <h2 id="impact">Impact</h2>
 <div class="clip"><figure><video src="../assets/video/lumber-rack.mp4" poster="../assets/video/lumber-rack-poster.jpg" autoplay muted loop playsinline preload="metadata" controls aria-label="A frame tube being swung against a steel lumber rack, then held up undamaged" width="270" height="480"></video><figcaption>A frame tube swung against a steel lumber rack. The tube stays intact.</figcaption></figure><p>Carbon fiber is very strong under steady loads, but a sharp point impact can crack it. The Kevlar in the layup and the wood wall over it spread that impact out, so a rock strike is more likely to leave a dent than a crack.</p></div>
