@@ -212,8 +212,9 @@
     ];
     if (g.frontCenter) keyRows.push(["Front center", mm(g.frontCenter)]);
     keyRows.push(["Head tube", mm(g.htLen)], ["Standover", mm(g.standover)]);
+    var RIDER = ["5'2\"-5'5\"", "5'5\"-5'8\"", "5'8\"-6'0\"", "6'0\"-6'3\"", "6'3\"-6'6\""];
     var rows = [
-      ["Fits inseam (in)", g.inseam], ["Fits torso (in)", g.torso],
+      ["Rider height", RIDER], ["Fits inseam (in)", g.inseam], ["Fits torso (in)", g.torso],
       ["Reach", g.reach], ["Stack", g.stack],
       ["Head tube length", g.htLen],
       ["Head tube angle", same(g.hta + "°")],

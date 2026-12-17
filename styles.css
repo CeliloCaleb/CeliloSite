@@ -572,3 +572,4 @@ figure:has(>.photo:not(.has-img)){display:none}
 .quote blockquote{margin:0}
 .quote blockquote p{font-size:var(--t-lead);line-height:1.5;margin:0 0 var(--s2)}
 .quote figcaption{color:var(--muted);font-size:var(--t-small);margin-top:var(--s2)}
+.quote-sec .quote+.quote{margin-top:var(--s4)}
