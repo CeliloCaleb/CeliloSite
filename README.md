@@ -50,7 +50,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 ## Still to add
 
-- **Photos.** Still wanted for the Workshop page: the finished pivoting dropout (the "Dropouts and alignment" step shows its wax mold) and a latex or nylon bladder. Unused photos kept for later: `shop-name-cut-*` (old Tooling).
+- **Photos.** Still wanted for the Workshop page: the finished pivoting dropout (the "Dropouts and alignment" step shows a wax dropout mold). Unused photos kept for later: `shop-name-cut-*` (old Tooling).
 - **Cross-section photo** for Why Wood, "The wall". It currently shows a machined shell half; a cut tube would show the wood, carbon/Kevlar and hollow layers directly.
 - **Hookset geometry.** Add a `hookset` entry to `assets/geo.js` (copy the Redd one), add a `#geometry` section like the Redd's, and point the Hookset Sizing panel's link at `#geometry`.
 - **Bikes available now.** The Ordering page has an "Ask what's available" button (opens the contact form with "Bike available now" filled in). When bikes are in stock, list them in the `#available` section with this template, pasted after the section's `.cta` div:
