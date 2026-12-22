@@ -43,4 +43,20 @@
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
   }
+
+  // Home: the full-screen opening photo draws in to the page width as you scroll (styles.css, .home-hero).
+  var hero = document.querySelector(".home-hero");
+  if (hero && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var h = hero.offsetHeight || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / (h * 0.7)));
+      hero.style.setProperty("--p", p.toFixed(3));
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
 })();

@@ -686,3 +686,14 @@ figure:has(>.photo:not(.has-img)){display:none}
 /* Article headings (Why Wood, design notes) sit on a rule with a Kevlar tab, like the other section heads */
 .prose>h2{border-top:1px solid var(--ink);padding-top:var(--s3);position:relative}
 .prose>h2::before{content:"";position:absolute;left:0;top:-2px;width:28px;height:3px;background:var(--kv)}
+
+/* Home: the opening photo fills the screen when the page opens. As you scroll, it draws in from the
+   edges to the width of the page and settles, like a print on the paper. site.js sets --p from 0 to 1.
+   Without JavaScript, or with "reduce motion", it simply stays a full-screen photo. */
+.home-hero{--p:0;--ix:max(var(--gut),calc((100vw - 1240px)/2 + var(--gut)));--iy:clamp(16px,4vh,40px)}
+.home-hero .photo,.bleed.first.home-hero .photo{aspect-ratio:auto;height:calc(100vh - 74px);height:calc(100svh - 74px);min-height:420px;max-height:none;
+  clip-path:inset(calc(var(--p)*var(--iy)) calc(var(--p)*var(--ix)) calc(var(--p)*var(--iy)) calc(var(--p)*var(--ix)));will-change:clip-path}
+.home-hero .photo img{height:100%!important;aspect-ratio:auto!important;object-fit:cover;transform:scale(calc(1.06 - .06*var(--p)));transform-origin:50% 60%}
+.home-hero figcaption{opacity:calc(.25 + .75*var(--p))}
+@media(max-width:760px){.home-hero .photo,.bleed.first.home-hero .photo{height:calc(100vh - 104px);height:calc(100svh - 104px);min-height:380px}}
+@media(prefers-reduced-motion:reduce){.home-hero{--p:0!important}.home-hero .photo img{transform:none}.home-hero figcaption{opacity:1}}
