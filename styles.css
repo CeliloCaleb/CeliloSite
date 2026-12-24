@@ -751,3 +751,18 @@ figure:has(>.photo:not(.has-img)){display:none}
 
 /* Section heads: a link inside a heading gets a heavier underline */
 .sec-head h2 a{text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* ---------- Home cover, logo over the photo: the wordmark sits on the hero like a magazine nameplate ---------- */
+.cover.over{padding-top:0}
+.cover.over .cover-hero{position:relative}
+.cover.over .bleed.cover{margin-top:0}
+/* The bike is cut out and drawn again on top, so the logo sits behind the saddle, bars and frame.
+   .cut is the same photo (same srcset, so no second download) masked to the bike with hero-shed-mask.png;
+   mask size/position match the photo's object-fit and object-position, so the two stay aligned at every width. */
+.cover.over .photo img.cut{position:absolute;inset:0;z-index:3;width:100%;height:100%;aspect-ratio:auto;pointer-events:none;-webkit-mask:url("assets/photos/hero-shed-mask.png") 50% 60%/cover no-repeat;mask:url("assets/photos/hero-shed-mask.png") 50% 60%/cover no-repeat}
+.cover.over .nameplate{position:absolute;z-index:2;left:0;right:0;top:clamp(14px,2.6vw,40px);color:#fff;pointer-events:none}
+.cover.over .wordmark{max-width:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.28))}
+/* Desktop: the photo is min(half the width, 80% of the screen height) tall. Keep the logo to about 45% of that,
+   centered near the top, so the saddle, bars and top tube cross it but every letter still reads */
+@media(min-width:821px){.cover.over .nameplate{top:clamp(10px,1.4vw,24px)}.cover.over .wordmark{margin-inline:auto;max-width:min(100%,60vw,96vh);max-width:min(100%,60vw,96svh)}}
+.cover.over .title-row{margin-top:clamp(var(--s4),3vw,var(--s5))}
