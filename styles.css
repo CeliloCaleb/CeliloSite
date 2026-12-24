@@ -740,9 +740,11 @@ figure:has(>.photo:not(.has-img)){display:none}
   .order-top .photo img{height:auto;aspect-ratio:4/5}
 }
 
-/* ---------- Home nameplate ----------
-   The hand-lettered "Celilo" wordmark (assets/celilo-wordmark.svg, inlined so it takes the ink colour in light and dark)
-   sits above the headline like a magazine's nameplate. */
-.nameplate{color:var(--ink);margin:0 0 var(--s5)}
-.nameplate svg{display:block;width:clamp(240px,50vw,660px);height:auto}
-@media(max-width:820px){.nameplate{margin-bottom:var(--s4)}.nameplate svg{width:min(78vw,420px)}}
+/* ---------- Home cover: the hand-lettered wordmark is the headline ----------
+   assets/celilo-wordmark.svg is inlined as the page's h1 so it takes the ink colour in light and dark.
+   It runs the full width of the page like a magazine nameplate; the old headline becomes the deck under it. */
+.cover .nameplate{margin:0;color:var(--ink);line-height:0;max-width:none}
+.cover .wordmark{display:block;width:100%;height:auto;max-width:calc(56vh * 2.72);max-width:calc(56svh * 2.72)}
+.cover .title-row{margin-top:clamp(var(--s4),4vw,var(--s6));border-top:1px solid var(--ink);padding-top:var(--s4)}
+.cover .cover-deck{font:600 clamp(28px,3.3vw,44px)/1.08 var(--head);letter-spacing:-.01em;color:var(--ink);margin:var(--s2) 0 0;max-width:21ch}
+@media(max-width:820px){.cover .title-row{padding-top:var(--s3)}}
