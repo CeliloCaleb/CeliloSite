@@ -17,7 +17,7 @@ Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTM
 | Contact | `contact/index.html` |
 | Not found | `404.html` |
 
-Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=29`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, with their licenses) live in `assets/`. Headings use Erode (from Fontshare, ITF Free Font License); body text, buttons and labels use IBM Plex Sans.
+Styling is all in `styles.css` (light and dark). Every page links it as `styles.css?v=30`. After you change `styles.css` or `site.js`, change the number to the next number in every page so browsers and GitHub's cache don't keep serving the old file. Photos, charts, the logo and the font files (`assets/fonts`, with their licenses) live in `assets/`. Headings use Erode (from Fontshare, ITF Free Font License); body text, buttons and labels use IBM Plex Sans.
 
 ## Forms
 
@@ -75,7 +75,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 </div>
 ```
 - **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood-composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
-- **Workshop stats.** The site says 24+ machining operations and 10+ hours of router time (also "more than two dozen" and "well over ten hours" in the Machining step). The older celilocycles.com says "at least 26" and "over 14 hours". Switch all four spots if Scott confirms the higher numbers.
+- **Workshop stats.** Settled 2026-12-24: 75+ machining operations per frame (stat and Machining step), and no router-time figure anywhere on the site.
 
 ## Design notes and where to link them
 
