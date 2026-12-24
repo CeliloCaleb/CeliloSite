@@ -113,7 +113,7 @@ section{padding-block:var(--s5) var(--s2)}
 .sec-head>div{max-width:68ch}
 .sec-head p{margin-bottom:0}
 .sec-head p+p{margin-top:var(--s3)}
-.sec-head.fish::after{content:"";position:absolute;right:0;top:-14px;width:280px;height:100px;background:url("assets/fish.png") no-repeat right top/contain;opacity:.08;pointer-events:none}
+.sec-head.fish::after{content:"";position:absolute;right:0;top:var(--s3);width:280px;height:100px;background:url("assets/fish.png") no-repeat right top/contain;opacity:.08;pointer-events:none}
 .sec-head.fish>a{position:relative;z-index:1}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -748,3 +748,6 @@ figure:has(>.photo:not(.has-img)){display:none}
 .cover .title-row{margin-top:clamp(var(--s4),4vw,var(--s6));border-top:1px solid var(--ink);padding-top:var(--s4)}
 .cover .cover-deck{font:600 clamp(28px,3.3vw,44px)/1.08 var(--head);letter-spacing:-.01em;color:var(--ink);margin:var(--s2) 0 0;max-width:21ch}
 @media(max-width:820px){.cover .title-row{padding-top:var(--s3)}}
+
+/* Section heads: a link inside a heading gets a heavier underline */
+.sec-head h2 a{text-decoration-thickness:2px;text-underline-offset:5px}
