@@ -75,7 +75,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 </div>
 ```
 - **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood-composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
-- **Workshop stats.** The site says 24+ machining operations and 10+ hours of router time (also "more than two dozen" and "well over ten hours" in the Machining step). The older celilocycles.com says "at least 26" and "over 14 hours". Switch all four spots if Scott confirms the higher numbers.
+- **Workshop stats.** Settled 2026-12-24: 75+ machining operations per frame (stat and Machining step), and no router-time figure anywhere on the site.
 
 ## Design notes and where to link them
 
