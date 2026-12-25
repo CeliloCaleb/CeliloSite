@@ -38,7 +38,8 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 - **Geometry:** `assets/geo.js` holds the numbers for each model (from Scott's geometry sheets) and draws the size picker, the to-scale frame drawing and the table. Head tube lengths come from the sheets, so the drawing no longer assumes a fork length.
 
-- **Frame weights** (averages for a size M: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; wood species changes them slightly): each model page's spec list, the Bikes comparison table, the Redd key facts and photo caption, the Hookset photo caption, Home ("Can it compare") and Why Wood (weight range only).
+- **Frame weights** (averages for a size M: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; most complete bikes 20 to 25 lb): the last row of each model page's spec list, near the bottom of the Bikes comparison table, the note under that table, and Why Wood (ranges). Home compares it to a high-end steel frame without a number. Weight is kept low-key on purpose: no headlines or captions.
+- **Demo rides** (all-day, in Corvallis and Seattle): Home, Ordering, Contact and the Redd page.
 - **Specs shared by every frame** (12mm rear thru-axle, 180mm rotors, BSA threaded bottom bracket, 31.6mm seatpost, full internal routing, UDH or optional all-carbon pivoting UDH dropout): each model page's spec list and the "All three" row of the Bikes comparison table.
 - **Dropper travel** (Redd and Anadromous 125mm on XS and S, 150mm on M to XL; Hookset up to 175mm): spec lists, the model cards on Home and Bikes, the Bikes table, and the Anadromous and Hookset key facts. The Redd and Anadromous numbers also live in `assets/geo.js`.
 
