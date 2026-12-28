@@ -230,7 +230,7 @@
     table.insertAdjacentHTML("beforeend",
       "<thead><tr><td></td>" + SIZES.map(function (s, i) { return '<th scope="col" data-c="' + i + '">' + s + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) {
-        return '<tr><th scope="row" class="label">' + r[0] + "</th>" + r[1].map(function (v, i) { return '<td data-c="' + i + '">' + v + "</td>"; }).join("") + "</tr>";
+        return '<tr><th scope="row" class="label">' + r[0] + "</th>" + r[1].map(function (v, i) { return '<td data-c="' + i + '">' + String(v).replace(/(\d"?)-(?=\d)/, "$1-<wbr>") + "</td>"; }).join("") + "</tr>";
       }).join("") + "</tbody>");
     box.insertAdjacentHTML("beforeend", '<p class="muted small">Lengths in millimeters unless noted.</p>');
 

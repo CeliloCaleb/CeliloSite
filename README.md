@@ -1,6 +1,6 @@
 # Celilo Cycles site
 
-Plain static site for GitHub Pages. No build step, no dependencies. Edit the HTML files and push.
+Plain static site, hosted on Cloudflare Workers. No build step, no dependencies. Edit the HTML files and push.
 
 ## Pages
 
@@ -28,11 +28,10 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 `site.js` sends the forms in the background and shows a thank-you line on the page. Without JavaScript they still post to Web3Forms and show its confirmation page. `?model=Hookset` on either URL fills in the "Which bike?" field.
 
-## Before switching celilocycles.com to this site
+## Search engines
 
-- Remove `<meta name="robots" content="noindex, nofollow">` from every page. It keeps this draft out of search results while the Carrd site is live.
-- Link previews (`og:image`, `og:url`), `sitemap.xml`, `robots.txt` and the business details at the bottom of the Home page `<head>` already use https://celilocycles.com. Previews won't show a photo until the domain points here.
-- Add a `<link rel="canonical" href="https://celilocycles.com/...">` to each page.
+- Every page except `404.html` has a `<link rel="canonical" href="https://celilocycles.com/...">`, so the workers.dev and GitHub Pages copies don't compete with the real site. Give any new page one too, and add it to `sitemap.xml`.
+- Link previews (`og:image`, `og:url`), `sitemap.xml`, `robots.txt` and the business details at the bottom of the Home page `<head>` all use https://celilocycles.com.
 
 ## Where facts live
 
@@ -89,9 +88,6 @@ Each note lives at `notes/<name>/index.html` and is listed on `notes/index.html`
 
 The rocker dropout note is linked from Workshop > Dropouts and alignment, the Design notes list and every footer. Other good spots: the Dropouts row on each bike page. Don't link a note until its page has real content.
 
-## Hosting
+## Hosting (Cloudflare Workers)
 
-Settings > Pages > deploy from the `main` branch. To use celilocycles.com later, add a `CNAME` file containing `celilocycles.com` and point the domain's DNS at GitHub Pages. Do that only when ready to switch from Carrd.
-
-## Cloudflare Workers (optional)
-`wrangler.jsonc` and `.assetsignore` are already set up, so the site deploys as-is with `npx wrangler deploy`, or by connecting the repo in the Cloudflare dashboard. Folder URLs like `/bikes/redd/` and the 404 page work unchanged. Pointing celilocycles.com there means moving its DNS to Cloudflare, so do that only when you're ready to leave Carrd.
+Cloudflare publishes the `main` branch of this repo using `wrangler.jsonc` (no build command; the project name in Cloudflare must be `celilo-cycles`). `.assetsignore` lists the files that aren't served. celilocycles.com and www.celilocycles.com are Custom Domains on that project, which needs the domain's DNS to be at Cloudflare. The Google Workspace email records (MX, SPF, DKIM) live there too, so don't delete them.
