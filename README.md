@@ -46,7 +46,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 - **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page, and the frame price ("About $4,000") is the first package in each model page's price box. Change all five together.
 - **Price estimates by package:** the "What a ... costs" box near the bottom of each model page (`bikes/redd/`, `bikes/anadromous/`, `bikes/hookset/`). Four packages (Frame, Mechanical, Electronic, Top), each with a rounded price. They are plain HTML, so edit the numbers in each page; no JavaScript involved. Keep the frame price in step with Home and Ordering.
-- **Build time (estimated 8 weeks), deposit (about 50%) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
+- **Build time (estimated 8 weeks), deposit (about 50%, not refundable, only taken once both sides are ready to start) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
 - **Wood and damping explanation:** Why Wood only. **Process:** Workshop only.
 
@@ -76,7 +76,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
   </a>
 </div>
 ```
-- **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; wood-composite, Celilo carbon or Enve carbon for the Anadromous fork and others) and sees an estimated price on the Ordering page.
+- **Build-your-price tool (idea, not built).** A buyer picks component packages (wheels, drivetrain, cockpit; suspension fork on the Hookset; for the fork, wood-composite or Celilo carbon on the Anadromous, plus ENVE carbon on the Redd) and sees an estimated price on the Ordering page.
 - **Workshop stats.** Settled 2026-12-24: 75+ machining operations per frame (stat and Machining step), and no router-time figure anywhere on the site.
 
 ## Design notes and where to link them
