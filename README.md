@@ -44,7 +44,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 - **Specs shared by every frame** (12mm rear thru-axle, 180mm rotors, BSA threaded bottom bracket, 31.6mm seatpost, full internal routing, UDH or optional all-carbon pivoting UDH dropout): each model page's spec list and the "All three" row of the Bikes comparison table.
 - **Dropper travel** (Redd and Anadromous 125mm on XS and S, 150mm on M to XL; Hookset up to 175mm): spec lists, the model cards on Home and Bikes, the Bikes table, and the Anadromous and Hookset key facts. The Redd and Anadromous numbers also live in `assets/geo.js`.
 
-- **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page, and the frame price ("About $4,000") is the first package in each model page's price box. Change all five together.
+- **Prices:** "frames start at $4,000, complete bikes at $7,000" appears on the Home page and the Ordering page, and the frame price ("About $4,000") is the first package in each model page's price box. Change all five together. The frame price does not include a fork, headset or bottom bracket.
 - **Price estimates by package:** the "What a ... costs" box near the bottom of each model page (`bikes/redd/`, `bikes/anadromous/`, `bikes/hookset/`). Four packages (Frame, Mechanical, Electronic, Top), each with a rounded price. They are plain HTML, so edit the numbers in each page; no JavaScript involved. Keep the frame price in step with Home and Ordering.
 - **Build time (estimated 8 weeks), deposit (about 50%, not refundable, only taken once both sides are ready to start) and shipping (worldwide, included in the estimate):** Ordering page and the Start a build page.
 - **Guarantee:** Ordering page only.
