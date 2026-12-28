@@ -1,0 +1,4 @@
+# Keeps previews and the workers.dev copy out of search engines.
+# celilocycles.com doesn't match this rule, so it stays listed.
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex
