@@ -1,6 +1,6 @@
 # Celilo Cycles site
 
-Plain static site, hosted on Cloudflare Workers. No build step, no dependencies. Edit the HTML files and push.
+Plain static site, hosted on Cloudflare Workers. No build step, no dependencies. Edit the HTML files on a branch, check the preview, then merge to `main` to publish (see [Previews](#previews)).
 
 ## Pages
 
@@ -91,3 +91,11 @@ The rocker dropout note is linked from Workshop > Dropouts and alignment, the De
 ## Hosting (Cloudflare Workers)
 
 Cloudflare publishes the `main` branch of this repo using `wrangler.jsonc` (no build command; the project name in Cloudflare must be `celilo-cycles`). `.assetsignore` lists the files that aren't served. celilocycles.com and www.celilocycles.com are Custom Domains on that project, which needs the domain's DNS to be at Cloudflare. The Google Workspace email records (MX, SPF, DKIM) live there too, so don't delete them.
+
+### Previews
+
+Merging to `main` changes the live site. To look at a change first, push it to any other branch: Cloudflare builds that branch and serves it at `https://<branch>-celilo-cycles.caleb-a14.workers.dev`, updated on every push. On a pull request, Cloudflare also comments with the link. Keep branch names short, in lowercase letters, numbers and hyphens.
+
+- This needs **Settings > Build > Branch control > Enable Preview Builds** turned on in Cloudflare.
+- Anyone with the link can open a preview. `_headers` tells search engines not to list any workers.dev address; celilocycles.com is not affected.
+- The forms on a preview are real: anything sent is emailed to Scott.

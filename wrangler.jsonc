@@ -2,6 +2,9 @@
   // Cloudflare Workers static assets: serves this folder as the site.
   "name": "celilo-cycles",
   "compatibility_date": "2026-12-01",
+  // Every branch other than main gets its own preview address on workers.dev.
+  "preview_urls": true,
+  "previews": {},
   "assets": {
     "directory": "./",
     "not_found_handling": "404-page"
