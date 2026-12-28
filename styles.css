@@ -643,8 +643,11 @@ figure:has(>.photo:not(.has-img)){display:none}
 
 /* The one oversized moment on each bike page */
 .big{padding-top:var(--s6)}
-.big .huge{grid-column:wide;margin:0;font:700 clamp(160px,44vw,400px)/.8 var(--head);letter-spacing:-.04em;color:var(--ink);max-width:none;white-space:nowrap}
-.big .huge small{font-size:.42em;letter-spacing:-.01em;margin-left:.06em}
+.big .said{grid-column:wide;margin:0}
+.big .said .huge-cap{padding-inline:0}
+.big blockquote{margin:0}
+.big .huge-line{grid-column:wide;margin:0;font:700 clamp(50px,9.4vw,124px)/1 var(--head);letter-spacing:-.025em;color:var(--ink);max-width:12ch;text-wrap:balance}
+.big .huge-rest{margin:var(--s3) 0 0;font:600 clamp(21px,2.1vw,25px)/1.35 var(--head);max-width:40ch;text-wrap:pretty}
 .big .huge-cap{grid-column:wide;margin:var(--s3) 0 0;border-top:1px solid var(--ink);padding-top:var(--s2);display:inline-block;justify-self:start;font:500 15px/1.4 var(--sans);color:var(--muted)}
 .big .huge-cap b{color:var(--ink);font-weight:600}
 
