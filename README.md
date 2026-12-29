@@ -37,7 +37,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
 
 - **Geometry:** `assets/geo.js` holds the numbers for each model (from Scott's geometry sheets) and draws the size picker, the to-scale frame drawing and the table. Head tube lengths come from the sheets, so the drawing no longer assumes a fork length.
 
-- **Frame weights** (averages for a size M: Redd 4.5 lb, Anadromous just under 5 lb, Hookset 5 lb; most complete bikes 20 to 25 lb): the last row of each model page's spec list, near the bottom of the Bikes comparison table, the note under that table, and Why Wood (ranges). Home compares it to a high-end steel frame without a number. Weight is kept low-key on purpose: no headlines or captions.
+- **Weight:** the site gives no frame weight anywhere, on purpose (Caleb, 2026-12-29). Complete bikes only: "most complete bikes land between 20 and 25 lb" is on Home ("Can it compare"), under the Bikes comparison table, beside each model's spec list, and in the Why Wood weight section. Keep it low-key: no headlines or captions.
 - **Rider quotes:** the large quote near the top of each bike page (`.big .said`), plus more quotes further down the Hookset page. Keep them word for word.
 - **Demo rides** (all-day, in Corvallis and Seattle): Home, Ordering, Contact and the Redd page.
 - **Specs shared by every frame** (12mm rear thru-axle, 180mm rotors, BSA threaded bottom bracket, 31.6mm seatpost, full internal routing, UDH or optional all-carbon pivoting UDH dropout): each model page's spec list and the "All three" row of the Bikes comparison table.
@@ -69,7 +69,7 @@ Both forms send through [Web3Forms](https://web3forms.com) and are emailed to sc
     <div class="txt">
       <span class="num">Size SIZE</span><b>MODEL</b><span class="kind">Frame only / Complete bike / Demo bike</span>
       <p class="best">ONE OR TWO SENTENCES: wood species and finish, the build (drivetrain, wheels, tires, fork), and any wear if it's a demo bike.</p>
-      <div class="specs"><span>WEIGHT lb frame</span><span>$PRICE, shipping quoted</span></div>
+      <div class="specs"><span>WEIGHT lb complete</span><span>$PRICE, shipping quoted</span></div>
       <span class="go">Ask about this bike</span>
     </div>
   </a>
