@@ -28,8 +28,8 @@
         .then(function (j) {
           if (!j.success) throw new Error(j.message);
           f.reset();
-          note.className = "formnote ok";
-          note.textContent = f.dataset.done;
+          // A page of its own, so Cloudflare Web Analytics counts each sent form as a page view.
+          location.assign(f.dataset.thanks);
         })
         .catch(function () {
           note.className = "formnote err";
